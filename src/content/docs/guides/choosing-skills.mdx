@@ -2,8 +2,8 @@
 title: 헷갈리기 쉬운 skill
 description: 비슷해 보이는 ywc skill 을 묶어 비교합니다. 언제 쓰는지, 무엇이 남는지, 대신 쓸 skill 을 표로 보고 바로 고릅니다.
 kind: guide
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 sidebar:
   order: 2
   label: 헷갈리기 쉬운 skill
@@ -42,9 +42,10 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-create-pr" /> | 작업을 push 하고 PR 을 열 때 | GitHub pull request | 병합까지면 <SkillLink name="ywc-finish-branch" /> |
 | <SkillLink name="ywc-finish-branch" /> | 끝난 branch 를 base branch 에 병합하고 task 완료 처리까지 할 때 | 병합 commit, `tasks/completed/<task>/` | PR 만 열려면 <SkillLink name="ywc-create-pr" /> |
 | <SkillLink name="ywc-handle-pr-reviews" /> | 열린 PR 의 리뷰 코멘트, CI 실패, base branch 충돌을 정리할 때 | 수정 commit, 리뷰 thread 답변 | PR 없이 받은 지적이면 <SkillLink name="ywc-receive-review" /> |
+| <SkillLink name="ywc-pr-review-post" /> | 다른 사람이 연 PR 을 리뷰해 코멘트로 남길 때 | PR 에 게시된 inline 리뷰 하나 | 내 PR 에 달린 리뷰면 <SkillLink name="ywc-handle-pr-reviews" /> |
 | <SkillLink name="ywc-resolve-conflict" /> (Claude Code 전용) | 진행 중인 local merge·rebase 의 충돌을 풀 때 | 충돌이 해결된 file | 열린 PR 과 base 의 충돌이면 <SkillLink name="ywc-handle-pr-reviews" /> |
 
-**고르는 기준**: 어디까지 갈지로 고릅니다. 커밋까지는 commit, PR 열기까지는 create-pr, 병합까지는 finish-branch 입니다. 이미 열린 PR 을 손볼 때는 handle-pr-reviews 입니다.
+**고르는 기준**: 어디까지 갈지로 고릅니다. 커밋까지는 commit, PR 열기까지는 create-pr, 병합까지는 finish-branch 입니다. 이미 열린 PR 을 손볼 때는 handle-pr-reviews, 남의 PR 에 리뷰를 남길 때는 pr-review-post 입니다.
 
 관련 흐름: [PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/)
 
@@ -56,10 +57,11 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-parallel-executor" /> | 서로 독립인 task 를 git worktree 로 동시에 돌릴 때. 의존 그래프가 있어야 합니다 | task 별 commit·병합, `tasks/completed/<task>/` | 차례로 이어지는 task 면 <SkillLink name="ywc-sequential-executor" /> |
 | <SkillLink name="ywc-task-executor" /> | 순차·병렬을 직접 정하지 않고 맡길 때 | 고른 방식과 해당 executor 의 결과 | 방식을 정했으면 위 두 skill 을 직접 |
 | <SkillLink name="ywc-agentic" /> | 목표 문장 하나로 계획부터 구현·평가까지 맡길 때 | 계획, `tasks/`, `tasks/agentic-log.md` | 단계마다 확인하려면 <SkillLink name="ywc-plan" /> 부터 하나씩 |
+| <SkillLink name="ywc-issue-intake" /> (Claude Code 전용) | ready-for-agent 로 분류한 GitHub issue 를 agent 에게 맡길 때 | draft PR, issue 의 PR 연결 comment | issue 없이 목표 문장뿐이면 <SkillLink name="ywc-agentic" /> |
 | <SkillLink name="ywc-code-gen" /> | task 디렉터리 없이 spec 에서 바로 여러 층의 code 를 만들 때 | backend·frontend·test code | task 로 나눠 두었으면 executor |
 | <SkillLink name="ywc-team-assemble" /> | task 그래프 없이 역할별 agent 팀에 나눠 맡기고 싶다고 분명히 요청할 때 | 역할별 결과를 모은 보고 | `tasks/` 가 있으면 <SkillLink name="ywc-parallel-executor" /> |
 
-**고르는 기준**: `tasks/` 가 있으면 executor 셋 중 하나(모르겠으면 task-executor), spec 만 있으면 code-gen, 목표 문장뿐이면 agentic 입니다. team-assemble 은 팀 구성을 직접 원할 때만 씁니다.
+**고르는 기준**: `tasks/` 가 있으면 executor 셋 중 하나(모르겠으면 task-executor), spec 만 있으면 code-gen, 목표 문장뿐이면 agentic, 분류해 둔 issue 에서 시작하면 issue-intake 입니다. team-assemble 은 팀 구성을 직접 원할 때만 씁니다.
 
 관련 흐름: [목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/), [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/)
 

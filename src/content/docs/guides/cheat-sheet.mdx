@@ -2,8 +2,8 @@
 title: 자주 쓰는 명령
 description: 자주 쓰는 skill 호출을 상황별로 한 page 에 모았습니다. Claude Code 와 Codex 의 명령을 나란히 보여 주고, 자세한 흐름 page 로 연결합니다.
 kind: guide
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 sidebar:
   order: 1
   label: 자주 쓰는 명령
@@ -30,10 +30,11 @@ skill 이름을 누르면 skill page 의 option 표로 갈 수 있습니다. 한
 
 | 하고 싶은 일 | Claude Code | Codex | 흐름 |
 |---|---|---|---|
-| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge --review` | `$ywc-task-executor <start>..<end> --delivery local-merge --review` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
-| task 를 병렬로 실행해 PR 하나로 (<SkillLink name="ywc-parallel-executor" />) | `/ywc-parallel-executor <start>..<end> --aggregate-pr --review` | `$ywc-parallel-executor <start>..<end> --aggregate-pr --review` | [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/) |
-| task 없이 spec 에서 바로 구현 (<SkillLink name="ywc-code-gen" />) | `/ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd --review` | `$ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd --review` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
+| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge` | `$ywc-task-executor <start>..<end> --delivery local-merge` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
+| task 를 병렬로 실행해 PR 하나로 (<SkillLink name="ywc-parallel-executor" />) | `/ywc-parallel-executor <start>..<end> --aggregate-pr` | `$ywc-parallel-executor <start>..<end> --aggregate-pr` | [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/) |
+| task 없이 spec 에서 바로 구현 (<SkillLink name="ywc-code-gen" />) | `/ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | `$ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
 | 목표 하나만 주고 PR 까지 (<SkillLink name="ywc-agentic" />) | `/ywc-agentic <목표> --mode llm --finish pr` | `$ywc-agentic <목표> --mode llm --finish pr` | [목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/) |
+| 분류해 둔 issue 를 draft PR 까지 (<SkillLink name="ywc-issue-intake" />) | `/ywc-issue-intake --issue <issue#>` | Claude Code 전용 | [릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/) |
 | 실패하는 test 부터 써서 고치기 (<SkillLink name="ywc-tdd-ritual" />) | `/ywc-tdd-ritual <증상>` | `$ywc-tdd-ritual <증상>` | [테스트와 완료 검증](/develop-with-llm-guide/flows/testing-verification/) |
 
 ## 리뷰·PR
@@ -44,6 +45,7 @@ skill 이름을 누르면 skill page 의 option 표로 갈 수 있습니다. 한
 | 작업을 커밋 (<SkillLink name="ywc-commit" />) | `/ywc-commit 지금까지 한 작업 커밋해줘` | `$ywc-commit 지금까지 한 작업 커밋해줘` | [작은 변경](/develop-with-llm-guide/flows/small-change/) |
 | PR 만들기 (<SkillLink name="ywc-create-pr" />) | `/ywc-create-pr --lang ko --plan-doc docs/ywc-plans/<plan-file>.md` | `$ywc-create-pr --lang ko --plan-doc docs/ywc-plans/<plan-file>.md` | [작은 변경](/develop-with-llm-guide/flows/small-change/) |
 | PR 에 달린 리뷰에 대응 (<SkillLink name="ywc-handle-pr-reviews" />) | `/ywc-handle-pr-reviews <PR#>` | `$ywc-handle-pr-reviews <PR#>` | [PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/) |
+| 동료의 PR 을 리뷰해 코멘트 게시 (<SkillLink name="ywc-pr-review-post" />) | `/ywc-pr-review-post <PR#>` | `$ywc-pr-review-post <PR#>` | [PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/) |
 | local merge·rebase 충돌 해결 (<SkillLink name="ywc-resolve-conflict" />) | `/ywc-resolve-conflict` | Claude Code 전용 | [PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/) |
 | PR 을 거쳐 branch 병합 (<SkillLink name="ywc-finish-branch" />) | `/ywc-finish-branch --mode normal-pr --branch feature/<task-name> --base-branch main --task-name <task-name>` | `$ywc-finish-branch --mode normal-pr --branch feature/<task-name> --base-branch main --task-name <task-name>` | [PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/) |
 

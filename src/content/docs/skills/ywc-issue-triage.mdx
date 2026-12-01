@@ -2,12 +2,13 @@
 title: ywc-issue-triage
 description: GitHub issue 와 PR 을 분류하고 상태 label 을 정리합니다. "issue 정리", "triage" 요청에 bug·enhancement 분류와 진행 상태를 추천하고, 확인을 받아 label 과 comment 를 적용합니다.
 kind: skill
-verifiedAt: "2026-11-08"
+verifiedAt: "2026-12-01"
 sourceVersion: { claude-code: 1.0.1 }
 category: git
 tools: [claude-code]
 summary: GitHub issue·PR 의 분류와 상태 label 을 정리합니다.
 outputs: [issue·PR 의 label 과 comment]
+next: [ywc-issue-intake]
 options:
   - name: --limit
     format: "<n>"
@@ -46,7 +47,7 @@ Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 목록을 보며 label
 </TabItem>
 </Tabs>
 
-**결과물**: issue 마다 분류(bug, enhancement)와 상태(needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) 추천이 나옵니다. 실행할 gh 명령도 함께 보여 주지만 적용하지는 않습니다.
+**결과물**: issue 마다 분류(bug, enhancement)와 상태(needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) 추천이 나옵니다. 실행할 gh 명령도 함께 보여 주지만 적용하지는 않습니다. ready-for-agent 로 정리한 issue 는 <SkillLink name="ywc-issue-intake" /> 로 구현에 넘길 수 있습니다.
 
 ## Options
 

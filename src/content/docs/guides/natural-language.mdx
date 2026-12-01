@@ -2,8 +2,8 @@
 title: 말로 부르기
 description: skill 이름을 쓰지 않고 평소 말투로 요청해도 skill 이 시작되는 이유와, 명령 형태로 부르는 편이 나은 때, 말로 요청하면서 option 을 주는 방법을 정리합니다.
 kind: guide
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 sidebar:
   order: 3
   label: 말로 부르기
@@ -57,7 +57,7 @@ Claude Code 에서는 위 네 skill 이 말로 요청해서는 시작되지 않�
 1. **명령 형태를 문장에 넣습니다.** 이름과 option 을 그대로 쓰고 뒤에 설명을 붙입니다. 이 방법이 가장 확실합니다.
 
    ```text
-   /ywc-task-executor 000001-010..000001-040 --local-merge --review
+   /ywc-task-executor 000001-010..000001-040 --local-merge
    ```
 
    Codex 에서는 `/` 대신 `$` 를 씁니다. Codex 의 <SkillLink name="ywc-task-executor" /> 는 `--local-merge` 대신 `--delivery local-merge` 를 받습니다.

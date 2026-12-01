@@ -2,8 +2,8 @@
 title: ywc-parallel-executor
 description: 서로 독립인 task 를 git worktree 로 나눠 동시에 실행합니다. "병렬 실행", "동시 실행" 요청에 의존 관계에 따라 동시에 돌릴 묶음을 정해 실행하고 병합합니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: implement
 tools: [claude-code, codex]
 summary: 독립인 task 를 git worktree 로 나눠 동시에 실행합니다.
@@ -75,13 +75,25 @@ options:
     tools: [claude-code, codex]
   - name: --review
     format: flag
-    when: task 마다 병합 전에 구현 리뷰를 실행합니다.
+    default: 켬
+    when: task 마다 병합 전에 구현 리뷰를 실행합니다. 기본으로 켜져 있어 주지 않아도 됩니다.
     tools: [claude-code, codex]
+  - name: --no-review
+    format: flag
+    when: task 마다 하는 구현 리뷰를 끕니다. 리뷰를 따로 돌릴 계획이거나 빨리 끝내야 할 때 씁니다.
+    tools: [claude-code, codex]
+    note: 중요도가 critical 인 task 는 이 flag 를 줘도 리뷰합니다. --review 와 함께 쓸 수 없습니다.
   - name: --final-review
     format: flag
-    when: 마지막 묶음 뒤에 전체 결과를 한 번 더 리뷰합니다.
+    default: task 가 둘 이상이면 켬
+    when: 마지막 묶음 뒤에 전체 결과를 한 번 더 리뷰합니다. task 하나만 실행할 때도 전체 리뷰를 받고 싶으면 줍니다.
     tools: [claude-code, codex]
     note: --draft, --aggregate-pr 에서는 PR 을 만들기 전에 실행해 심각한 지적을 한 번 고칩니다. 다른 방식에서는 보고만 합니다.
+  - name: --no-final-review
+    format: flag
+    when: 마지막 전체 리뷰를 끕니다. 호출하는 쪽에서 범위 전체를 따로 리뷰할 때 씁니다.
+    tools: [claude-code, codex]
+    note: --final-review 와 함께 쓸 수 없습니다. Codex 는 위험도가 높은 변경이면 이 flag 를 줘도 전체 리뷰를 합니다.
   - name: --terse
     format: flag
     when: 완료 보고를 표와 필수 목록만으로 짧게 받습니다.
@@ -129,17 +141,17 @@ Phase 4 의 흐름 page task 들은 서로 file 이 겹치지 않습니다. 한�
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-parallel-executor 000004-010..000004-030 --aggregate-pr --review
+/ywc-parallel-executor 000004-010..000004-030 --aggregate-pr
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-parallel-executor 000004-010..000004-030 --aggregate-pr --review
+$ywc-parallel-executor 000004-010..000004-030 --aggregate-pr
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: task 마다 worktree 가 생겨 동시에 구현되고, 결과는 `aggregate/` branch 하나에 모입니다. PR 하나가 CI 와 자동 리뷰를 거칩니다. Claude Code 는 PR 을 draft 로 남겨 두므로 확인한 뒤 직접 병합합니다. Codex 는 병합까지 진행합니다. 끝난 worktree 는 정리됩니다.
+**결과물**: task 마다 worktree 가 생겨 동시에 구현되고 병합 전에 리뷰를 거칩니다. 결과는 `aggregate/` branch 하나에 모입니다. PR 하나가 CI 와 자동 리뷰를 거칩니다. Claude Code 는 PR 을 draft 로 남겨 두므로 확인한 뒤 직접 병합합니다. Codex 는 병합까지 진행합니다. 끝난 worktree 는 정리됩니다.
 
 ### 묶음 두 개를 동시에 돌리기 (--group-name)
 
@@ -162,22 +174,22 @@ $ywc-parallel-executor 000006-010..000006-030 --aggregate-pr --group-name search
 
 **결과물**: `aggregate/payments` 와 `aggregate/search` 두 branch 에 결과가 따로 모이고, 묶음마다 PR 이 하나씩 만들어집니다. 이름을 주지 않으면 base branch 와 시각으로 이름을 정합니다.
 
-### 병합까지 맡기고 마지막에 전체 리뷰 (--merge --final-review)
+### 병합까지 맡기기 (--merge)
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-parallel-executor --all --aggregate-pr --merge --review --final-review
+/ywc-parallel-executor --all --aggregate-pr --merge
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-parallel-executor --all --aggregate-pr --review --final-review
+$ywc-parallel-executor --all --aggregate-pr
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 남은 task 를 모두 동시에 실행합니다. task 마다 병합 전에 리뷰하고, 마지막 묶음 뒤에 전체 결과를 한 번 더 리뷰합니다. 심각한 지적은 PR 을 만들기 전에 한 번 고칩니다. PR 이 CI 와 자동 리뷰를 통과하면 병합하고 local base branch 도 맞춰 둡니다. Codex 의 `--aggregate-pr` 는 원래 병합까지 하므로 `--merge` 가 없습니다.
+**결과물**: 남은 task 를 모두 동시에 실행합니다. 리뷰는 기본으로 켜져 있어, task 마다 병합 전에 리뷰하고 마지막 묶음 뒤에 전체 결과를 한 번 더 리뷰합니다. 심각한 지적은 PR 을 만들기 전에 한 번 고칩니다. PR 이 CI 와 자동 리뷰를 통과하면 병합하고 local base branch 도 맞춰 둡니다. Codex 의 `--aggregate-pr` 는 원래 병합까지 하므로 `--merge` 가 없습니다.
 
 ### task 마다 따로 PR 로 (--per-task-pr)
 
@@ -186,12 +198,12 @@ task 하나하나를 따로 검토받아야 하는 팀 저장소입니다.
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-parallel-executor 000004-010..000004-030 --per-task-pr --review
+/ywc-parallel-executor 000004-010..000004-030 --per-task-pr
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-parallel-executor 000004-010..000004-030 --per-task-pr --review
+$ywc-parallel-executor 000004-010..000004-030 --per-task-pr
 ```
 </TabItem>
 </Tabs>
@@ -203,17 +215,36 @@ $ywc-parallel-executor 000004-010..000004-030 --per-task-pr --review
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-parallel-executor 000004-010..000004-030 --local-merge --final-review
+/ywc-parallel-executor 000004-010..000004-030 --local-merge
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-parallel-executor 000004-010..000004-030 --local-merge --final-review
+$ywc-parallel-executor 000004-010..000004-030 --local-merge
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: PR 없이 묶음마다 base branch 에 병합하고 push 합니다. 이미 병합된 뒤이므로 마지막 전체 리뷰는 지적을 보고만 합니다. 고칠 것이 있으면 따로 반영합니다.
+**결과물**: PR 없이 묶음마다 base branch 에 병합하고 push 합니다. task 가 둘 이상이면 마지막 전체 리뷰가 기본으로 실행되지만, 이미 병합된 뒤이므로 지적을 보고만 합니다. 고칠 것이 있으면 따로 반영합니다.
+
+### 리뷰를 끄고 빠르게 (--no-review --no-final-review)
+
+문서 오탈자 수정처럼 위험이 낮은 task 이거나, 끝난 뒤 범위 전체를 따로 리뷰할 계획입니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-parallel-executor 000004-010..000004-030 --local-merge --no-review --no-final-review
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-parallel-executor 000004-010..000004-030 --local-merge --no-review --no-final-review
+```
+</TabItem>
+</Tabs>
+
+**결과물**: task 마다 하는 리뷰와 마지막 전체 리뷰 없이 구현·검증·병합만 합니다. 중요도가 critical 인 task 는 그래도 리뷰합니다.
 
 :::note
 이 skill 은 task 마다 worktree 를 따로 만들므로 `--worktree` option 이 없습니다. 원래 checkout 은 실행 중에도 그대로 둡니다.

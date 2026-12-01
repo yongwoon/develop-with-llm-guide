@@ -2,8 +2,8 @@
 title: ywc-handle-pr-reviews
 description: 열린 PR 의 리뷰 코멘트에 대응하고 PR 을 병합 가능한 상태로 만듭니다. "리뷰 대응", "PR 코멘트 처리" 요청에 씁니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: git
 tools: [claude-code, codex]
 summary: 열린 PR 의 리뷰 코멘트에 대응하고 병합 가능한 상태로 만듭니다.
@@ -28,6 +28,12 @@ options:
     when: PR 의 branch 를 별도 worktree 에서 다룹니다.
     tools: [claude-code, codex]
     note: fork 에서 온 PR 은 지원하지 않습니다.
+  - name: --max-rounds
+    format: "<n> (1–3)"
+    default: "3"
+    when: 고치고 push 한 뒤 bot 리뷰를 다시 확인하는 반복 횟수의 상한을 정합니다. 다른 흐름에서 이미 몇 번 반복했다면 남은 횟수만 줍니다.
+    tools: [claude-code, codex]
+    note: 1–3 의 정수가 아니면 1 로 처리합니다.
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -75,6 +81,25 @@ $ywc-handle-pr-reviews 15 --worktree
 
 **결과물**: 별도 worktree 에서 PR 15 의 branch 를 꺼내 같은 대응을 합니다.
 
+### bot 재확인을 한 번만 (--max-rounds)
+
+이미 앞선 단계에서 bot 리뷰 대응을 두 번 돌렸습니다. 이번에는 한 번만 더 확인하고 끝냅니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-handle-pr-reviews 15 --max-rounds 1
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-handle-pr-reviews 15 --max-rounds 1
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 지적을 고치고 push 한 뒤 bot 리뷰를 한 번만 다시 확인합니다. 그래도 새 지적이 남으면 더 반복하지 않고 남은 항목을 보고합니다.
+
 ## Options
 
 <OptionTable />
@@ -83,6 +108,7 @@ $ywc-handle-pr-reviews 15 --worktree
 
 - 새 PR 을 만들 때 → <SkillLink name="ywc-create-pr" />
 - 직접 리뷰를 할 때 → <SkillLink name="ywc-impl-review" />
+- 다른 사람의 PR 에 리뷰 코멘트를 남길 때 → <SkillLink name="ywc-pr-review-post" />
 - PR 없이 받은 지적만 검증할 때 → <SkillLink name="ywc-receive-review" />
 - local merge 나 rebase 의 충돌을 풀 때 → <SkillLink name="ywc-resolve-conflict" />
 

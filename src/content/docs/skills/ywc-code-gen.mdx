@@ -2,8 +2,8 @@
 title: ywc-code-gen
 description: spec 하나에서 backend, frontend, test code 를 한 번에 생성합니다. "코드 생성", "풀스택 생성", "CRUD 생성" 요청에 씁니다. task 디렉터리가 없을 때의 구현 방법입니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: implement
 tools: [claude-code, codex]
 summary: spec 에서 backend·frontend·test code 를 한 번에 생성합니다.
@@ -28,8 +28,14 @@ options:
     tools: [claude-code, codex]
   - name: --review
     format: flag
-    when: 생성과 검증이 끝난 뒤 구현 리뷰(ywc-impl-review)를 이어서 실행합니다.
+    default: 켬
+    when: 생성과 검증이 끝난 뒤 구현 리뷰(ywc-impl-review)를 이어서 실행합니다. 기본으로 켜져 있어 주지 않아도 됩니다.
     tools: [claude-code, codex]
+  - name: --no-review
+    format: flag
+    when: 마지막 구현 리뷰를 건너뜁니다. 리뷰를 따로 돌릴 계획일 때 씁니다.
+    tools: [claude-code, codex]
+    note: 인증·결제처럼 중요한(critical) 변경으로 판단되면 이 flag 를 줘도 리뷰합니다. Claude Code 에서는 --review 와 함께 쓸 수 없습니다.
   - name: --manifest
     format: "<repository-relative-path>"
     when: architecture 규약 file 이 있으면 경로를 줍니다. 생성할 code 가 규약을 따르게 합니다.
@@ -52,17 +58,36 @@ option 표 자동 생성 기능의 spec 이 있습니다. task 로 나누지 않
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --tdd --review
+/ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --tdd
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --tdd --review
+$ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --tdd
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 필요한 층의 code 와 test 가 생깁니다. test 를 먼저 쓰는 단계마다 commit 이 남고, 마지막에 구현 리뷰 결과가 나옵니다.
+**결과물**: 필요한 층의 code 와 test 가 생깁니다. test 를 먼저 쓰는 단계마다 commit 이 남고, 기본으로 켜진 구현 리뷰 결과가 마지막에 나옵니다.
+
+### 리뷰는 나중에 따로 (--no-review)
+
+생성만 먼저 끝내고, 리뷰는 여러 변경을 모은 뒤 한 번에 할 계획입니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --no-review
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-code-gen --spec docs/ywc-plans/20261028-option-table.md --feature "frontmatter 에서 option 표를 그린다" --no-review
+```
+</TabItem>
+</Tabs>
+
+**결과물**: code 와 test 를 만들고 검증까지 마친 뒤 리뷰 없이 끝냅니다. 나중에 <SkillLink name="ywc-impl-review" /> 를 직접 실행합니다.
 
 ## Options
 

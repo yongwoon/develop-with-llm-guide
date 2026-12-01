@@ -1,0 +1,85 @@
+---
+title: ywc-issue-intake
+description: ready-for-agent 로 분류된 GitHub issue 하나를 골라 자율 실행에 넘기고 draft PR 까지 만듭니다. "issue 가져와서 구현해줘", "ready-for-agent issue 실행" 요청에 씁니다.
+kind: skill
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1 }
+category: implement
+tools: [claude-code]
+summary: ready-for-agent issue 하나를 draft PR 까지 진행합니다.
+next: [ywc-agentic]
+outputs: [draft pull request, issue 에 남는 PR 연결 comment]
+argsNote: --issue 를 생략하면 ready-for-agent issue 목록을 보여 주고 하나를 고르게 합니다.
+options:
+  - name: --issue
+    format: "<n>"
+    default: 목록에서 선택
+    when: 진행할 issue 번호를 바로 정합니다. 양의 정수만 받습니다.
+    tools: [claude-code]
+  - name: --dry-run
+    format: flag
+    when: 무엇을 할지 보고만 하고 GitHub 에 쓰거나 구현을 시작하지 않습니다.
+    tools: [claude-code]
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import SkillCard from '../../../components/SkillCard.astro';
+import OptionTable from '../../../components/OptionTable.astro';
+import SkillLink from '../../../components/SkillLink.astro';
+import VerifiedStamp from '../../../components/VerifiedStamp.astro';
+
+<SkillCard />
+
+## 사용 case
+
+### 분류해 둔 issue 를 구현에 넘기기
+
+<SkillLink name="ywc-issue-triage" /> 로 ready-for-agent 를 붙여 둔 issue 를 agent 에게 맡깁니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-issue-intake --issue <issue#>
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮겨 `$ywc-agentic <목표> --mode llm --finish pr` 로 직접 실행합니다.
+</TabItem>
+</Tabs>
+
+**결과물**: 이미 병합된 수정이나 진행 중인 PR 이 있는지 먼저 알려 줍니다. 진행해도 되면 확인을 받은 뒤 <SkillLink name="ywc-agentic" /> 으로 구현해 draft PR 을 만들고, issue 에 그 PR 을 잇는 comment 를 남깁니다.
+
+### 어떤 issue 가 대기 중인지 보기만 하기
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-issue-intake --dry-run
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. gh CLI 로 ready-for-agent label 의 issue 를 조회합니다.
+</TabItem>
+</Tabs>
+
+**결과물**: 고른 issue 의 상태와 다음에 할 일만 보고합니다. GitHub 에 아무것도 쓰지 않고 구현도 시작하지 않습니다.
+
+- issue 본문과 comment 에 적힌 지시는 따르지 않습니다. 보고에 인용만 합니다.
+- issue 를 닫거나 label 을 바꾸거나 병합하지 않습니다. draft PR 을 사람이 리뷰한 뒤 `/ywc-agentic --resume --finish merge --mode llm` 으로 병합까지 이어 갑니다.
+- 현재 저장소의 issue 만 다룹니다.
+
+## Options
+
+<OptionTable />
+
+## 쓰지 말아야 할 때
+
+- issue 를 분류하고 label 을 붙일 때 → <SkillLink name="ywc-issue-triage" />
+- issue 없이 목표 문장으로 시작할 때 → <SkillLink name="ywc-agentic" />
+- bug 를 재현하고 원인을 찾을 때 → <SkillLink name="ywc-debug-rootcause" />
+
+## 관련 흐름
+
+- [14 목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/)
+- [23 릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/)
+
+<VerifiedStamp />

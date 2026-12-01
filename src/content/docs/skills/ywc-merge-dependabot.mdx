@@ -2,8 +2,8 @@
 title: ywc-merge-dependabot
 description: 쌓인 Dependabot PR 을 의존성 종류별로 묶어 한꺼번에 병합합니다. "dependabot PR 정리" 요청에 씁니다. major 버전 올림은 병합하지 않고 따로 보고합니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: git
 tools: [claude-code, codex]
 summary: 쌓인 Dependabot PR 을 종류별로 묶어 일괄 병합합니다.
@@ -52,7 +52,7 @@ $ywc-merge-dependabot security
 </TabItem>
 </Tabs>
 
-**결과물**: 보안 관련 Dependabot PR 이 의존성 종류별로 묶여 병합됩니다. major 버전 올림은 병합하지 않고 따로 보고합니다.
+**결과물**: 보안 관련 Dependabot PR 이 의존성 종류별로 묶여 병합됩니다. major 버전 올림은 병합하지 않고 따로 보고합니다. CI 가 아직 진행 중이거나, CI 상태를 읽을 수 없거나, 통과한 CI check 가 하나도 없는 PR 은 병합하지 않고 이유와 함께 건너뜁니다.
 
 ## Options
 
