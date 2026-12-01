@@ -48,6 +48,25 @@ $ywc-receive-review CodeRabbit: src/components/SkillIndex.astro 의 filter 함�
 
 **결과물**: 지적마다 code 를 확인한 근거와 함께 맞음·틀림·불분명으로 판정합니다. 맞는 지적만 고치고, 틀린 지적에는 근거를 담은 답변안을 냅니다.
 
+### 흐름 예: PR 의 리뷰 댓글을 한꺼번에 처리할 때
+
+열린 PR 에 달린 리뷰 전체를 처리할 때는 <SkillLink name="ywc-handle-pr-reviews" /> 를 실행합니다. 댓글을 가져오고 답글을 다는 일은 handle-pr-reviews 가 맡고, 각 지적을 받아들일지는 이 skill 의 판정 기준으로 정합니다. 따라서 이 skill 을 따로 실행하지 않아도 됩니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-handle-pr-reviews 123
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-handle-pr-reviews 123
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 지적마다 code 를 확인한 뒤 맞는 것만 고치고, 틀린 지적에는 근거를 담은 답글을 답니다. 이전에 정한 설계와 충돌해 사람이 판단해야 하는 지적은 고치지 않고 사용자에게 넘깁니다. 이 skill 을 직접 실행하는 경우는 PR 밖에서 받은 지적, 예를 들어 회의에서 들은 의견을 검토할 때입니다.
+
 ## Options
 
 <OptionTable />

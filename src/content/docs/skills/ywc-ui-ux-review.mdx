@@ -53,6 +53,27 @@ $ywc-ui-ux-review Skill 색인 page 의 분류 filter 와 표 http://localhost:4
 
 **결과물**: 정보 구조, 시각 디자인, 사용성, 접근성별 지적이 심각도와 함께 나옵니다. 실제 화면에서 확인한 지적에는 화면 근거가 붙습니다.
 
+### 흐름 예: 디자인 품질 점검과 함께
+
+사용성뿐 아니라 "AI 가 만든 것 같은" 인상까지 함께 확인하고 싶을 때, <SkillLink name="ywc-design-renew" /> 의 점검 모드를 먼저 돌리고 이어서 이 skill 을 실행합니다. 두 skill 은 보는 관점이 달라서 서로를 대신하지 않습니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-design-renew --mode check --target src/components/
+/ywc-ui-ux-review Skill 색인 page http://localhost:4321/develop-with-llm-guide/skills/ design-renew 점검 보고서: <보고서 경로>
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-design-renew --mode check --target src/components/
+$ywc-ui-ux-review Skill 색인 page http://localhost:4321/develop-with-llm-guide/skills/
+```
+</TabItem>
+</Tabs>
+
+**결과물**: design-renew 는 code 를 고치지 않고 점검 보고서만 냅니다. Claude Code 에서는 그 보고서 경로를 함께 주면 UI/UX 보고서 머리말에 점검을 마쳤다는 표시와 경로가 들어갑니다. 두 보고서의 지적은 섞이지 않으며, UI/UX 보고서의 심각도 집계에는 design-renew 의 지적이 포함되지 않습니다. 점검 결과를 실제로 고치려면 design-renew 를 기본 모드로 다시 실행합니다.
+
 ## Options
 
 <OptionTable />
