@@ -29,8 +29,9 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-spec-writer" /> | project 사양서를 새로 쓰거나 갱신할 때 | `docs/specification/` | 이번 변경 계획만이면 <SkillLink name="ywc-plan" /> |
 | <SkillLink name="ywc-spec-ready" /> | 초안 spec 에 지적이 남아 있고, 통과할 때까지 자동으로 다듬고 싶을 때 | 다듬어진 spec 과 진행 log | 한 번 검토만 받으려면 <SkillLink name="ywc-spec-validate" /> |
 | <SkillLink name="ywc-wayfinder" /> | 여러 session 에 걸친 큰 작업이라 경로부터 불확실할 때 | 결정 ticket 지도. `docs/ywc-plans/<slug>-wayfinder.md` | 경로가 정해졌으면 <SkillLink name="ywc-plan" /> |
+| <SkillLink name="ywc-task-generator" /> | 검토를 마친 spec 을 구현 단위로 나눌 때 | `tasks/<task>/` 와 `tasks/dependency-graph.md` | spec 이 아직 없으면 <SkillLink name="ywc-plan" /> |
 
-**고르는 기준**: 의도가 흐리면 brainstorm, 이번 변경이면 plan, project 전체 사양이면 spec-writer, 초안을 통과시키려면 spec-ready, 몇 session 이 걸릴지 모르면 wayfinder 입니다.
+**고르는 기준**: 의도가 흐리면 brainstorm, 이번 변경이면 plan, project 전체 사양이면 spec-writer, 초안을 통과시키려면 spec-ready, 몇 session 이 걸릴지 모르면 wayfinder, 다 된 spec 을 task 로 나누려면 task-generator 입니다.
 
 관련 흐름: [중·대형 기능](/develop-with-llm-guide/flows/large-feature/), [장기·불확실한 initiative](/develop-with-llm-guide/flows/uncertain-initiative/)
 
@@ -103,6 +104,83 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 **고르는 기준**: 운영 장애라면 진행 중엔 debug-rootcause, 끝났으면 incident-postmortem 입니다. 대상이 장애가 아니라 내 작업 session 이면 개선은 retro, 이어받기는 handoff 입니다.
 
 관련 흐름: [디버깅과 장애 회고](/develop-with-llm-guide/flows/debug-postmortem/), [세션 운영과 skill 관리](/develop-with-llm-guide/flows/session-skill-management/)
+
+## 저장소 파악·초기 설정
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-onboard-repo" /> | 처음 보는 기존 저장소의 구조와 규칙을 파악할 때 | onboarding guide 와 시작용 `CLAUDE.md` (Codex 는 `AGENTS.md`) | 새 project 의 구조를 정하려면 <SkillLink name="ywc-project-scaffold" /> |
+| <SkillLink name="ywc-project-scaffold" /> | 새 project 의 폴더 구조를 정하거나 기존 구조의 재구성안이 필요할 때 | 폴더 구조 계획 (file 은 만들지 않음) | 이미 있는 저장소를 파악하려면 <SkillLink name="ywc-onboard-repo" /> |
+| <SkillLink name="ywc-agent-legibility-audit" /> | 저장소가 agent 에게 읽기 쉬운지 점검할 때 | 심각도별 가독성 점검 보고 | 구조 파악이 먼저면 <SkillLink name="ywc-onboard-repo" /> |
+| <SkillLink name="ywc-setup" /> | ywc skill 이 매번 묻는 언어·base branch 같은 기본값을 저장할 때 | project 또는 사용자 설정 file | 이번 한 번만 다르면 각 skill 의 option |
+
+**고르는 기준**: 있는 저장소를 이해하려면 onboard-repo, 새로 짤 구조는 project-scaffold, agent 가 일하기 좋은 상태인지는 agent-legibility-audit, 반복 질문을 줄이려면 setup 입니다.
+
+관련 흐름: [기존 repo 진입하기](/develop-with-llm-guide/flows/onboarding-existing-repo/), [새 project 시작하기](/develop-with-llm-guide/flows/new-project/)
+
+## code 구조 정리
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-refactor-clean" /> | 쓰지 않는 code, export, 의존성을 지울 때 | 항목별 삭제 commit 과 정리 보고 | module 을 합쳐 구조를 바꾸려면 <SkillLink name="ywc-improve-architecture" /> |
+| <SkillLink name="ywc-improve-architecture" /> | 얕은 module 여러 개를 동작은 그대로 두고 깊은 module 로 합칠 때 | 개선 후보 목록과 재구성 commit | 지우기만 하면 <SkillLink name="ywc-refactor-clean" /> |
+| <SkillLink name="ywc-architecture-invariants" /> | module 사이에 금지할 의존 관계를 규칙으로 정하고 지키는지 볼 때 | `architecture-invariants.yaml` 과 점검 보고 | 결정 하나를 기록하려면 <SkillLink name="ywc-adr" /> |
+| <SkillLink name="ywc-blast-radius" /> (Codex 전용) | 고치기 전에 변경이 어디까지 영향을 주는지 알고 싶을 때 | 근거 순위가 붙은 영향 범위 보고 | 고친 뒤 리뷰는 <SkillLink name="ywc-impl-review" /> |
+
+**고르는 기준**: 지우는 일은 refactor-clean, 합치는 일은 improve-architecture, 경계를 규칙으로 지키게 하려면 architecture-invariants, 손대기 전 영향 범위는 blast-radius 입니다.
+
+관련 흐름: [코드 구조 개선](/develop-with-llm-guide/flows/code-structure/)
+
+## 인프라
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-infra-design" /> | 새 cloud 인프라의 구성을 정할 때 | `docs/infrastructure/` 의 설계 문서 묶음 | 설계가 이미 있으면 <SkillLink name="ywc-iac-author" /> |
+| <SkillLink name="ywc-iac-author" /> | 설계 문서를 Terraform module 로 만들 때 | `terraform plan` 으로 확인한 module 과 영향 요약 (apply 는 하지 않음) | 설계가 없으면 <SkillLink name="ywc-infra-design" /> |
+| <SkillLink name="ywc-infra-review" /> | apply 전에 plan 이나 기존 IaC 의 보안·비용·신뢰성을 볼 때 | 심각도별 인프라 리뷰 보고 | 고치는 것까지 하려면 <SkillLink name="ywc-infra-optimize" /> |
+| <SkillLink name="ywc-infra-optimize" /> | 이미 운영 중인 인프라의 비용·drift·안 쓰는 자원을 정리할 때 | 개선 후보 목록, 위험이 낮은 항목의 Terraform 수정 | 변경 전 리뷰만이면 <SkillLink name="ywc-infra-review" /> |
+
+**고르는 기준**: 새로 만들 때는 infra-design → iac-author → infra-review 순서, 운영 중인 인프라를 줄이거나 다듬을 때는 infra-optimize 입니다.
+
+관련 흐름: [인프라·클라우드](/develop-with-llm-guide/flows/infra-cloud/)
+
+## 로컬 개발 환경·격리
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-docker-compose" /> | 로컬 Docker Compose 환경을 만들거나 image·package 를 최신화할 때 | `compose.yaml`, `Dockerfile.local`, `Dockerfile` | port 충돌이면 <SkillLink name="ywc-docker-isolate" /> |
+| <SkillLink name="ywc-docker-isolate" /> | 여러 worktree 의 Docker stack 이 같은 host port 를 두고 충돌할 때 | worktree 별 `.env` 와 port 기록 | compose file 자체가 없으면 <SkillLink name="ywc-docker-compose" /> |
+| <SkillLink name="ywc-worktrees" /> | 격리된 git worktree 를 만들거나 점검·정리할 때 | worktree 디렉터리 | 병렬 task 실행이면 <SkillLink name="ywc-parallel-executor" /> 가 대신 부름 |
+
+**고르는 기준**: 환경 file 을 만들거나 올릴 때는 docker-compose, 같은 stack 을 여러 개 띄울 때는 docker-isolate, git 작업 공간만 나눌 때는 worktrees 입니다.
+
+관련 흐름: [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/)
+
+## issue·release 운영
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-issue-triage" /> (Claude Code 전용) | 쌓인 issue·PR 을 분류하고 상태 label 을 정리할 때 | issue·PR 의 label 과 comment | 분류된 issue 하나를 구현하려면 <SkillLink name="ywc-issue-intake" /> |
+| <SkillLink name="ywc-issue-intake" /> (Claude Code 전용) | `ready-for-agent` 로 분류된 issue 하나를 구현까지 맡길 때 | draft PR 과 issue 의 PR 연결 comment | 분류가 먼저면 <SkillLink name="ywc-issue-triage" /> |
+| <SkillLink name="ywc-release-pr-list" /> | release PR 설명에 병합된 PR 목록을 작성자별로 넣을 때 | release PR 설명의 PR 목록 | 사용자용 문서는 <SkillLink name="ywc-changelog-release-notes" /> |
+| <SkillLink name="ywc-changelog-release-notes" /> | release 나 sprint 가 끝나 CHANGELOG·release note 를 쓸 때 | `CHANGELOG.md` 항목, release note | PR 표만이면 <SkillLink name="ywc-release-pr-list" /> |
+| <SkillLink name="ywc-merge-dependabot" /> | 쌓인 Dependabot PR 을 한꺼번에 병합할 때 | 병합된 PR 과 처리 보고 (major 올림은 보고만) | 일반 PR 병합은 <SkillLink name="ywc-finish-branch" /> |
+
+**고르는 기준**: issue 는 정리(triage) 다음 구현(intake), release 는 PR 표(release-pr-list) 와 사용자용 글(changelog-release-notes) 을 나눠 쓰고, 의존성 PR 은 merge-dependabot 입니다.
+
+관련 흐름: [릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/)
+
+## UI·제품 관점 리뷰
+
+| skill | 이럴 때 | 결과물 | 대신 쓸 것 |
+|---|---|---|---|
+| <SkillLink name="ywc-ui-ux-review" /> | 화면의 정보 구조, 사용성, 접근성을 볼 때 | UI/UX 리뷰 보고 | 화면을 새롭게 바꾸려면 <SkillLink name="ywc-design-renew" /> |
+| <SkillLink name="ywc-design-renew" /> | 기존 화면이 평범하거나 AI 가 만든 것처럼 보일 때 | 수정된 화면 code 와 check 보고 | 사용성 점검이면 <SkillLink name="ywc-ui-ux-review" /> |
+| <SkillLink name="ywc-product-review" /> | 사용자 가치, 성장, 위험, 시장 관점에서 project 를 볼 때 | 사업 관점 리뷰 보고 | 화면 단위 리뷰는 <SkillLink name="ywc-ui-ux-review" /> |
+
+**고르는 기준**: 쓰기 편한지는 ui-ux-review, 보기에 새로운지는 design-renew, 사업적으로 맞는지는 product-review 입니다.
+
+관련 흐름: [디자인·제품 점검](/develop-with-llm-guide/flows/design-product-review/)
 
 ## 오래 남기는 기록 문서
 
