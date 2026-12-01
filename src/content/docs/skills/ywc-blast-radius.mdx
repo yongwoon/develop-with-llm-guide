@@ -50,6 +50,23 @@ $ywc-blast-radius --paths src/content.config.ts --scope "skill page frontmatter 
 
 **결과물**: 영향받는 file 과 기능이 근거가 강한 순서로 나옵니다. 근거마다 file 위치가 붙습니다.
 
+### 고친 뒤 PR 전에 영향 범위 확인
+
+변경을 마친 branch 입니다. PR 을 열기 전에 이번 diff 가 어디까지 영향을 주는지 확인합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+Claude Code 에는 이 skill 이 없습니다. `/ywc-impl-review` 로 변경을 리뷰합니다.
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-blast-radius --diff main..HEAD --scope "공개 page 에 미치는 영향"
+```
+</TabItem>
+</Tabs>
+
+**결과물**: `main` 이후 바뀐 내용이 영향을 주는 file 과 기능이 근거가 강한 순서로 나옵니다. 바꾸기 전에 보려면 `--paths`, 바꾼 뒤에 보려면 `--diff` 를 씁니다. 둘은 함께 쓸 수 없습니다.
+
 ## Options
 
 <OptionTable />

@@ -101,6 +101,25 @@ $ywc-create-pr --lang ko --plan-doc docs/ywc-plans/20261028-option-table.md
 
 **결과물**: 보안 점검과 local CI 를 통과하면 push 하고 PR 을 엽니다. 설명에는 변경 요약, 기능 리스트, API 변경 표, 계획 문서 인용, test 방법, 되돌리는 방법(merge 방식별 revert 명령)이 들어갑니다. 이어서 원격 CI 와 bot 리뷰 결과를 확인합니다.
 
+### 화면을 바꾼 PR 에 screenshot 첨부
+
+UI 를 바꾼 branch 입니다. reviewer 가 바뀐 화면을 바로 볼 수 있게 합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-create-pr --screenshots --title "Skill 색인 filter 개선" --lang ko
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-create-pr --screenshots --title "Skill 색인 filter 개선" --lang ko
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 바뀐 화면의 capture 가 PR 설명에 붙습니다. Claude Code 는 flag 를 주면 따로 묻지 않고 첨부하며, flag 없이 실행해도 UI file 이 바뀌었으면 첨부할지 묻습니다. Codex 는 flag 를 줄 때만 첨부합니다. 첨부하지 않으려면 `--no-screenshots` 를 줍니다.
+
 ## Options
 
 <OptionTable />

@@ -55,6 +55,25 @@ $ywc-skill-author --mode audit --skill-root skills/
 
 **결과물**: skill 마다 규칙 위반 항목과 고칠 방향이 나옵니다. audit 는 file 을 바꾸지 않습니다.
 
+### 새 skill 만들기
+
+반복하는 작업을 ywc skill 로 만들려 합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-skill-author release 전 점검을 하는 새 ywc skill 을 만들어 줘
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-skill-author --mode author --skill skills/ywc-release-check
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 규칙에 맞춘 새 skill file 이 만들어집니다. Claude Code 는 요청 문장으로 대상을 정하고, Codex 는 `--mode` 와 `--skill` 로 정합니다. Codex 의 `audit` 와 `prune` mode 는 file 을 바꾸지 않습니다.
+
 ## Options
 
 <OptionTable />
