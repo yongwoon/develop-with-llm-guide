@@ -1,14 +1,14 @@
 ---
 title: 릴리스와 저장소 운영
-description: release PR 의 PR 목록과 CHANGELOG·release note 를 만들고, Dependabot PR 병합과 issue 분류로 저장소를 운영하는 릴리스 흐름입니다.
+description: release PR 의 PR 목록과 CHANGELOG·release note 를 만들고, Dependabot PR 병합, issue 분류와 구현 인계로 저장소를 운영하는 릴리스 흐름입니다.
 kind: flow
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 titleBlock:
   number: 23
-  steps: 4
+  steps: 5
   required: 2
-  optional: 2
+  optional: 3
   outputs: [release PR 의 PR LIST 절, CHANGELOG.md, release note]
 sidebar:
   order: 23
@@ -34,6 +34,7 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 <FlowStep skill="ywc-changelog-release-notes" desc="git 이력과 PR 로 CHANGELOG 항목과 release note 를 씁니다." />
 <FlowStep skill="ywc-merge-dependabot" desc="쌓인 Dependabot PR 을 종류별로 묶어 일괄 병합합니다." optional />
 <FlowStep skill="ywc-issue-triage" tools={['claude-code']} desc="GitHub issue·PR 의 분류와 상태 label 을 정리합니다." optional />
+<FlowStep skill="ywc-issue-intake" tools={['claude-code']} desc="ready-for-agent issue 하나를 자율 실행에 넘겨 draft PR 까지 만듭니다." optional />
 </Flow>
 
 ## 릴리스 실행 예시
@@ -96,13 +97,28 @@ Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 목록을 보며 label
 </TabItem>
 </Tabs>
 
+### 5. ywc-issue-intake
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-issue-intake --issue <issue#>
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮겨 `$ywc-agentic <목표> --mode llm --finish pr` 로 실행합니다.
+</TabItem>
+</Tabs>
+
 ## 건너뛸 수 있는 조건
 
 - **3단계 <SkillLink name="ywc-merge-dependabot" />**: 처리할 Dependabot PR 이 없으면 건너뜁니다.
 - **4단계 <SkillLink name="ywc-issue-triage" />**: 정리할 issue 가 없으면 건너뜁니다. Claude Code 전용이며 Codex 에서는 위 대체 방법을 씁니다.
+- **5단계 <SkillLink name="ywc-issue-intake" />**: ready-for-agent 로 분류한 issue 가 없거나 직접 구현할 issue 뿐이면 건너뜁니다. Claude Code 전용이며 Codex 에서는 위 대체 방법을 씁니다.
 
 ## 관련 흐름
 
+- [14 목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/)
 - [16 PR review 대응과 merge](/develop-with-llm-guide/flows/pr-review-merge/)
 - [25 세션 운영과 skill 관리](/develop-with-llm-guide/flows/session-skill-management/)
 

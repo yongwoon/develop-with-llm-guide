@@ -2,8 +2,8 @@
 title: ywc-finish-branch
 description: 구현이 끝난 feature branch 하나를 base branch 까지 전달합니다. "branch 마무리" 요청에 병합부터 task 완료 처리까지 마칩니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: git
 tools: [claude-code, codex]
 summary: 끝난 feature branch 를 병합하고 task 완료 처리까지 마칩니다.
@@ -13,7 +13,7 @@ options:
     format: "normal-pr|local-merge|draft|skip-ci-wait|per-task-pr"
     when: 전달 방식을 고릅니다. normal-pr 은 PR 을 거쳐 병합하고, local-merge 는 PR 없이 직접 병합합니다. draft 와 skip-ci-wait 은 PR 까지만 만듭니다.
     tools: [claude-code, codex]
-    note: per-task-pr 은 ywc-parallel-executor 가 쓰는 값입니다.
+    note: per-task-pr 은 병합과 완료 처리를 스스로 하는 상위 실행기용 값입니다. 직접 쓸 일은 거의 없습니다.
   - name: --branch
     format: "feature/<task-name>"
     when: 전달할 feature branch 를 지정합니다. local 에 있어야 합니다.

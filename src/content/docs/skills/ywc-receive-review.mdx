@@ -2,8 +2,8 @@
 title: ywc-receive-review
 description: 받은 리뷰 지적에 답하거나 고치기 전에 지적이 맞는지 먼저 확인합니다. "리뷰 받았어", "리뷰 코멘트 대응" 요청에 사람·bot 의 지적을 검증하고, 불분명한 지적은 먼저 되묻습니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: review
 tools: [claude-code, codex]
 summary: 받은 리뷰 지적이 맞는지 확인한 뒤 대응합니다.
@@ -55,6 +55,7 @@ $ywc-receive-review CodeRabbit: src/components/SkillIndex.astro 의 filter 함�
 ## 쓰지 말아야 할 때
 
 - 직접 리뷰를 할 때 → <SkillLink name="ywc-impl-review" />
+- 다른 사람의 PR 에 리뷰 코멘트를 남길 때 → <SkillLink name="ywc-pr-review-post" />
 - 열린 PR 의 코멘트를 가져와 답하고 PR 을 정리할 때 → <SkillLink name="ywc-handle-pr-reviews" />
 - 지적을 리뷰 선호로 남길 때 → <SkillLink name="ywc-review-learnings" />
 

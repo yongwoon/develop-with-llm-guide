@@ -2,17 +2,17 @@
 title: ywc-review-learnings
 description: 저장소별 리뷰 선호를 쌓고, 읽고, 정리합니다. "리뷰 학습 누적", "이건 false positive 야 학습해줘" 요청에 docs/review-learnings.md 를 관리합니다. 다음 리뷰가 같은 지적을 반복하지 않게 합니다.
 kind: skill
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: review
 tools: [claude-code, codex]
 summary: 저장소별 리뷰 선호를 docs/review-learnings.md 에 쌓고 관리합니다.
 outputs: [docs/review-learnings.md]
 options:
   - name: --mode
-    format: "read|update|list|curate"
+    format: "read|update|list|curate|enforce"
     default: 요청에 맞춰 자동 선택
-    when: 동작을 고정합니다. read 는 읽기, update 는 추가, list 는 목록, curate 는 오래된 항목 정리입니다.
+    when: 동작을 고정합니다. read 는 읽기, update 는 추가, list 는 목록, curate 는 오래된 항목 정리, enforce 는 항목 하나를 자동 검사(lint, type, test 등)로 바꾸는 것입니다.
     tools: [claude-code, codex]
   - name: --target
     format: "<glob|path...>"
@@ -29,6 +29,11 @@ options:
     default: feedback
     when: update 에서 새 선호의 출처를 정합니다.
     tools: [codex]
+  - name: --id
+    format: "L###"
+    when: enforce 에서 자동 검사로 바꿀 항목의 ID 를 정합니다.
+    tools: [claude-code, codex]
+    note: --mode enforce 에서 반드시 줍니다. 없거나 없는 ID 면 실행하지 않고 멈춥니다.
   - name: --pr
     format: "<number>"
     when: --source pr 에서 해당 PR 의 bot 리뷰 코멘트를 가져와 선호로 정리합니다.
@@ -88,6 +93,25 @@ $ywc-review-learnings --mode update --source pr --pr 15
 </Tabs>
 
 **결과물**: PR 15 의 bot 리뷰 코멘트 중 계속 지킬 만한 것을 골라 선호 후보로 보여 줍니다.
+
+### 반복되는 지적을 자동 검사로 (--mode enforce --id)
+
+L012 처럼 사람이 매번 확인하던 선호를 lint 나 test 로 바꿔, 리뷰 전에 기계가 잡게 합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-review-learnings --mode enforce --id L012 --dry-run
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-review-learnings --mode enforce --id L012 --dry-run
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 어떤 검사를 어디에 추가할지 먼저 보여 주고, `--dry-run` 이므로 아무것도 바꾸지 않습니다. `--dry-run` 을 빼고 실행하면 승인을 받은 뒤 검사를 추가하고, 검사가 실제로 통과하는 것을 확인한 다음 그 항목에 검사 위치를 기록합니다.
 
 ## Options
 

@@ -2,8 +2,8 @@
 title: 문제 해결
 description: ywc skill 을 쓰다 막히기 쉬운 상황을 증상, 확인할 것, 해결 순서로 정리합니다. 설치, 호출, gh 인증, executor 시작과 재개, 기본값, 사이트 검색을 다룹니다.
 kind: guide
-verifiedAt: "2026-11-16"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.53 }
+verifiedAt: "2026-12-01"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 sidebar:
   order: 7
   label: 문제 해결
@@ -19,6 +19,8 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 | Codex 에서 `$ywc-...` 를 찾지 못함 | `~/.codex/skills/` 에 있는지, Claude Code 전용 skill 인지 | 아래 [Codex 에서 호출이 안 됨](#codex-에서-호출이-안-됨) |
 | PR·CI·병합 skill 이 실패함 | `gh auth status` | `gh auth login` |
 | executor 가 중간에 끊김 | 같은 명령을 다시 실행 | 이어서 할지 묻는 질문에 답합니다 |
+| ywc-agentic 이 남은 task 가 있다며 멈춤 | tasks/ 의 남은 task 가 이번 목표의 것인지 | 이어 가려면 `--resume`, 아니면 옮기거나 `--tasks-dir` 변경 |
+| ywc-agentic 이 PR 전에 검증 기록이 없다며 멈춤 | 바뀐 영역의 검증을 실행했는지 | 검증 후 `--resume`, 또는 `--waive-evidence` |
 | executor 가 시작하지 않음 | working tree, 현재 branch | commit·stash 후 base branch 에서 실행 |
 | option 이 함께 쓸 수 없다고 멈춤 | 전달 방식 option 을 둘 이상 줬는지 | 하나만 남깁니다 |
 | 설정한 언어·base branch 가 적용되지 않음 | option, project file, 사용자 file 의 순서 | [설정](/develop-with-llm-guide/guides/configuration/) 의 우선순위 확인 |
@@ -42,7 +44,7 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 ## Codex 에서 호출이 안 됨
 
 - Codex 에서는 `/` 가 아니라 `$` 로 부릅니다. 예: `$ywc-plan`.
-- <SkillLink name="ywc-adr" />, <SkillLink name="ywc-issue-triage" />, <SkillLink name="ywc-manual-wizard" />, <SkillLink name="ywc-resolve-conflict" /> 는 Claude Code 전용이라 Codex 에는 없습니다. 각 page 에 Codex 에서 쓸 대체 방법이 있습니다.
+- <SkillLink name="ywc-adr" />, <SkillLink name="ywc-issue-intake" />, <SkillLink name="ywc-issue-triage" />, <SkillLink name="ywc-manual-wizard" />, <SkillLink name="ywc-resolve-conflict" /> 는 Claude Code 전용이라 Codex 에는 없습니다. 각 page 에 Codex 에서 쓸 대체 방법이 있습니다.
 - 그 밖의 skill 이 없으면 `~/.codex/skills/` (또는 `CODEX_HOME` 아래 `skills/`) 에 해당 디렉터리가 있는지 보고, Codex 를 다시 시작합니다.
 
 자세한 차이는 [두 도구의 차이](/develop-with-llm-guide/getting-started/tool-differences/) 를 봅니다.
@@ -77,9 +79,19 @@ Codex 에서 `--non-interactive` 로 실행할 때 기록이 남아 있으면 `-
 | task 디렉터리가 없다고 멈춤 | `tasks/` 에 task 디렉터리와 `dependency-graph.md` 가 있는지 봅니다. 다른 곳이면 `--tasks-dir` 를 줍니다. |
 | 외부 URL 을 읽을지 물음 | project 마다 한 번만 묻습니다. 값과 저장 위치는 [설정](/develop-with-llm-guide/guides/configuration/) 의 외부 URL 정책을 봅니다. |
 
+## ywc-agentic 이 시작하거나 끝내기 전에 멈춤
+
+<SkillLink name="ywc-agentic" /> 은 남은 task 를 알아서 이어 가지 않습니다. `--resume` 없이 실행했는데 tasks/ 에 끝나지 않은 task 가 있으면, 다른 목표의 task 를 섞지 않도록 아무것도 바꾸기 전에 목록을 보여 주고 멈춥니다.
+
+- 이번 목표의 task 라면 `--resume` 을 줘서 다시 실행합니다. `--spec` 과는 함께 쓸 수 없습니다.
+- 다른 작업의 task 라면 그 task 를 끝내거나 다른 곳으로 옮기고, 또는 `--tasks-dir` 로 다른 디렉터리를 지정합니다.
+- `--resume` 을 줬는데 남은 task 가 없으면, 새로 시작할지 묻습니다.
+
+Claude Code 에서는 PR 이나 병합 전에 바뀐 영역에 통과한 검증 기록이 있는지 확인하고, 없으면 push 하기 전에 멈춥니다. 안내에 따라 <SkillLink name="ywc-verification-map" /> 의 `--audit` 등으로 검증을 실행한 뒤 `--resume` 으로 다시 실행합니다. 검증할 것이 없다고 판단하면 `--resume --finish pr` (또는 `merge`) 에 `--waive-evidence "<이유>"` 를 더해 진행합니다.
+
 ## option 이 함께 쓸 수 없다고 멈춤
 
-executor 의 전달 방식 option `--local-merge`, `--draft`, `--skip-ci-wait`, `--aggregate-pr` 은 하나만 고릅니다. 둘 이상 주면 branch 를 만들기 전에 멈추고 어느 방식인지 묻습니다. <SkillLink name="ywc-sequential-executor" /> 의 `--worktree`, `--review`, `--non-interactive` 는 전달 방식과 함께 쓸 수 있습니다.
+executor 의 전달 방식 option `--local-merge`, `--draft`, `--skip-ci-wait`, `--aggregate-pr` 은 하나만 고릅니다. 둘 이상 주면 branch 를 만들기 전에 멈추고 어느 방식인지 묻습니다. <SkillLink name="ywc-sequential-executor" /> 의 `--worktree`, `--review`, `--non-interactive` 는 전달 방식과 함께 쓸 수 있습니다. 반대로 `--review` 와 `--no-review`, `--final-review` 와 `--no-final-review` 처럼 켜고 끄는 flag 를 같이 주면 작업 전에 멈춥니다. 리뷰는 기본으로 켜져 있으므로 끌 때만 `--no-` flag 를 줍니다.
 
 | option | 함께 써야 하는 것 | 없을 때 |
 |---|---|---|
