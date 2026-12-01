@@ -49,6 +49,23 @@ Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 목록을 보며 label
 
 **결과물**: issue 마다 분류(bug, enhancement)와 상태(needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) 추천이 나옵니다. 실행할 gh 명령도 함께 보여 주지만 적용하지는 않습니다. ready-for-agent 로 정리한 issue 는 <SkillLink name="ywc-issue-intake" /> 로 구현에 넘길 수 있습니다.
 
+### 새로 들어온 issue 하나만 분류
+
+방금 올라온 issue 247 만 바로 정리합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-issue-triage 247
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 를 보고 label 을 직접 붙입니다.
+</TabItem>
+</Tabs>
+
+**결과물**: issue 247 의 분류와 상태 추천이 나오고, 확인을 받으면 label 과 comment 를 적용합니다. 다른 issue 는 보지 않습니다.
+
 ## Options
 
 <OptionTable />

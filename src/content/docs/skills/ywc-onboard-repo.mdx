@@ -61,6 +61,25 @@ $ywc-onboard-repo --scope apps/web/
 
 **다시 실행할 때**: 지침 file 에서 skill 이 만든 `## Detected Conventions (<날짜>)` 블록(끝 marker 까지)만 새로 바꾸고, 그 위와 marker 뒤에 직접 쓴 내용은 그대로 둡니다. 끝 marker 가 없는 예전 형식의 file 은 교체 전에 확인을 받고, 확인할 수 없으면 아무것도 쓰지 않고 `NEEDS_CONTEXT` 로 멈춥니다. 대상이 Git 저장소가 아닐 때도 `NEEDS_CONTEXT` 로 멈춥니다.
 
+### 사람이 읽을 guide 만 필요할 때
+
+새로 합류한 동료에게 저장소 소개 자료를 주려 합니다. 지침 file 은 이미 관리하고 있어 건드리지 않습니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-onboard-repo --guide-only
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-onboard-repo --guide-only
+```
+</TabItem>
+</Tabs>
+
+**결과물**: onboarding guide 만 나오고 `CLAUDE.md`(Codex 는 `AGENTS.md`)는 쓰지 않습니다. 반대로 지침 file 만 필요하면 Claude Code 는 `--claude-md-only`, Codex 는 `--agents-md-only` 를 줍니다.
+
 ## Options
 
 <OptionTable />

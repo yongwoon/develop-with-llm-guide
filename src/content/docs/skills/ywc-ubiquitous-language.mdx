@@ -61,6 +61,25 @@ $ywc-ubiquitous-language --mode extract --dry-run
 
 **결과물**: code 에서 찾은 도메인 용어와 정의, 피해야 할 동의어 후보가 나옵니다. `--dry-run` 을 빼면 `docs/ubiquitous-language.md` 에 씁니다.
 
+### code 가 바뀐 영역의 용어만 갱신
+
+용어집은 이미 있고, 이번 sprint 에 결제 영역의 code 가 크게 바뀌었습니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-ubiquitous-language --mode update --context billing --ddd
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-ubiquitous-language --mode update --context billing --ddd
+```
+</TabItem>
+</Tabs>
+
+**결과물**: `billing` context 의 용어만 code 에 맞춰 갱신됩니다. `--ddd` 를 주면 용어마다 Entity, Value Object 같은 DDD 유형 열이 붙습니다. 다른 context 의 항목은 그대로 둡니다.
+
 ## Options
 
 <OptionTable />

@@ -74,6 +74,25 @@ $ywc-finish-branch --mode local-merge --branch feature/000004-010-ui-flow-pages-
 
 **결과물**: feature branch 가 base branch 에 병합되고 push 됩니다. task 디렉터리는 `tasks/completed/` 로 옮겨지고 완료 commit 이 남습니다. local feature branch 는 지워집니다.
 
+### 팀 저장소에서 PR 을 거쳐 병합
+
+리뷰를 거쳐야 하는 저장소입니다. PR 을 만들고 CI 와 bot 리뷰를 확인한 뒤 병합합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-finish-branch --mode normal-pr --branch feature/000005-020-search-filter --task-name 000005-020-search-filter
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-finish-branch --mode normal-pr --branch feature/000005-020-search-filter --task-name 000005-020-search-filter
+```
+</TabItem>
+</Tabs>
+
+**결과물**: PR 이 만들어지고, CI 통과와 bot 리뷰 확인을 거쳐 병합됩니다. 병합 뒤 task 디렉터리가 `tasks/completed/` 로 옮겨지고 branch 가 정리됩니다. 사람이 따로 리뷰하고 직접 병합하려면 `--mode skip-ci-wait` 를 씁니다. 이때는 PR 을 리뷰 가능한 상태로만 바꾸고 병합과 완료 처리는 하지 않습니다.
+
 ## Options
 
 <OptionTable />

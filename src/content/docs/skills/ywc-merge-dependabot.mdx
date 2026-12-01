@@ -54,6 +54,25 @@ $ywc-merge-dependabot security
 
 **결과물**: 보안 관련 Dependabot PR 이 의존성 종류별로 묶여 병합됩니다. major 버전 올림은 병합하지 않고 따로 보고합니다. CI 가 아직 진행 중이거나, CI 상태를 읽을 수 없거나, 통과한 CI check 가 하나도 없는 PR 은 병합하지 않고 이유와 함께 건너뜁니다.
 
+### 쌓인 PR 을 한꺼번에 병합
+
+Dependabot PR 이 수십 개 쌓여 하나씩 처리하기 어렵습니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-merge-dependabot parallel-auto
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-merge-dependabot parallel-auto
+```
+</TabItem>
+</Tabs>
+
+**결과물**: PR 이 lockfile 종류별로 묶여 GitHub auto-merge 대기열에 올라갑니다. 저장소에서 auto-merge 를 쓸 수 없으면 하나씩 병합합니다. major 버전 올림은 이때도 병합하지 않고 따로 보고합니다.
+
 ## Options
 
 <OptionTable />

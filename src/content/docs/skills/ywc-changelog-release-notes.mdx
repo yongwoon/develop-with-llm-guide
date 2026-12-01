@@ -75,6 +75,25 @@ $ywc-changelog-release-notes --both --from v1.2.0 --version 1.3.0
 
 **결과물**: v1.2.0 이후 변경으로 `CHANGELOG.md` 에 1.3.0 항목이 추가됩니다. 사용자용 release note 도 함께 나옵니다.
 
+### release PR 의 PR 목록으로 release note 미리 보기
+
+<SkillLink name="ywc-release-pr-list" /> 로 정리한 PR 목록을 file 로 저장해 두었습니다. 사용자용 release note 를 먼저 확인합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-changelog-release-notes --release --pr-list pr-list.md --version 1.3.0 --dry-run
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-changelog-release-notes --release --pr-list pr-list.md --version 1.3.0 --dry-run
+```
+</TabItem>
+</Tabs>
+
+**결과물**: PR 목록을 근거로 쓴 사용자용 release note 가 화면에만 나오고, `CHANGELOG.md` 는 바뀌지 않습니다. 내용을 확인한 뒤 `--dry-run` 을 빼고 다시 실행합니다.
+
 ## Options
 
 <OptionTable />

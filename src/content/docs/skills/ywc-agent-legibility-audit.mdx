@@ -62,6 +62,25 @@ $ywc-agent-legibility-audit --scope src/components --target code
 
 **결과물**: 읽기 전용 보고가 나옵니다. 지적마다 file 위치와 심각도, 개선 방향이 붙습니다. code 는 바꾸지 않습니다.
 
+### 문서만 점검해 HTML 로 공유
+
+docs/ 를 정리한 뒤, agent 가 읽기 쉬워졌는지 팀과 결과를 공유합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-agent-legibility-audit --scope docs --target docs --format html --output reports/legibility.html
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-agent-legibility-audit --scope docs --target docs --format html --output reports/legibility.html
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 문서만 점검한 보고가 HTML file 로 저장됩니다. code 와 문서는 바꾸지 않습니다. HTML 은 markdown 보다 token 을 더 쓰므로 공유가 필요할 때만 고릅니다.
+
 ## Options
 
 <OptionTable />

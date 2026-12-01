@@ -75,6 +75,25 @@ $ywc-setup --scope project --lang ko --base-branch develop
 
 **결과물**: 저장소 안의 설정 file 에 값이 저장됩니다. Claude Code 는 저장소 root 의 `.ywc-config.json`, Codex 는 `.codex/ywc.json` 에 씁니다. 이후 ywc skill 은 언어와 base branch 를 묻지 않습니다.
 
+### 모든 저장소에 쓸 개인 기본값
+
+어느 저장소에서든 문서는 한국어로, PR 은 영어로 쓰고, task ID 에 붙는 이니셜도 정해 둡니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-setup --scope user --lang ko --lang-pr en --initials ywk
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-setup --scope user --lang ko --lang-pr en --initials ywk
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 사용자 설정 file 에 값이 저장됩니다. Claude Code 는 `~/.claude/ywc-config.json`, Codex 는 `~/.codex/ywc.json` 입니다. project 설정이 있으면 project 쪽이 우선합니다. 이니셜은 사람마다 다르므로 `--scope project` 를 골라도 항상 사용자 설정에 저장됩니다.
+
 ## Options
 
 <OptionTable />
