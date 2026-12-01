@@ -67,6 +67,25 @@ $ywc-mine-review-history --since 2026-05-01 --limit 200 --dry-run
 
 **결과물**: 반복된 지적이 결함 유형별로 묶여 나옵니다. 유형마다 이 저장소 전용 선호로 둘지, 여러 project 공통 결함 후보로 둘지 분류됩니다. `--dry-run` 이라 file 은 바꾸지 않습니다.
 
+### PR 이 적은 저장소에서 실제로 기록
+
+dry-run 결과를 확인했습니다. 병합된 PR 이 많지 않은 다른 저장소라 반복 기준을 낮춰 실제로 기록합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-mine-review-history --repo owner/repo --limit 100 --min-recurrence 2
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-mine-review-history --repo owner/repo --limit 100 --min-recurrence 2
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 반복된 리뷰 지적이 저장소의 리뷰 선호 file 에 들어갈 후보로 정리되어 기록됩니다. `--min-recurrence` 는 2 이상이어야 하고, 기본값은 3 입니다.
+
 ## Options
 
 <OptionTable />

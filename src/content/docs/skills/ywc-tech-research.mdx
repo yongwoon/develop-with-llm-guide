@@ -71,6 +71,25 @@ $ywc-tech-research 한국어 검색이 되는 정적 문서 사이트 --compare 
 
 **결과물**: 보고서가 대화에 나오고 `docs/ywc-plans/static-site-framework-research.md` 에 저장됩니다. 보고서에는 후보별 비교표, 추천안, 이 project 에서 주의할 점, 출처가 들어갑니다. 계획 수립은 하지 않습니다.
 
+### 가벼운 결정을 빠르게 조사
+
+날짜 처리 library 하나를 써도 되는지만 빨리 확인합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-tech-research date-fns 를 새 project 에 써도 되는지 --depth 25
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-tech-research date-fns 를 새 project 에 써도 되는지 --depth 25
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 요약 수준의 짧은 조사 결과가 나옵니다. 근거를 자세히 남기려면 `--depth 75` 이상을 줍니다. Codex 에서 같은 `--output` 경로로 다시 조사해 기존 file 을 바꾸려면 `--overwrite` 를 더합니다.
+
 ## Options
 
 <OptionTable />

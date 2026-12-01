@@ -42,6 +42,29 @@ $ywc-debug-rootcause pnpm run build 가 InvalidContentEntryDataError 로 실패�
 
 **결과물**: 재현 방법, 확인한 증거, 근본 원인이 정리됩니다. 원인을 확인한 뒤에만 수정하고, 수정이 원인을 고쳤는지 확인한 결과도 나옵니다. 증거가 부족하면 결론을 `unconfirmed` 로 내고 부족한 증거를 알린 뒤 멈추며, 수정안은 내지 않습니다.
 
+### 흐름 예: 원인 수정부터 완료 확인까지
+
+원인을 찾아 고친 뒤에는 <SkillLink name="ywc-verify-done" /> 로 완료를 확인하고 commit 합니다. 이 skill 이 마지막 단계에서 그 확인을 요구합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-debug-rootcause 검색창에 한글을 입력하면 결과가 가끔 비어 있다. 영어는 항상 된다
+/ywc-verify-done
+/ywc-commit
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-debug-rootcause 검색창에 한글을 입력하면 결과가 가끔 비어 있다. 영어는 항상 된다
+$ywc-verify-done
+$ywc-commit
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 원인을 고치면서 그 bug 를 다시 잡아내는 회귀 test 가 추가됩니다. 수정을 되돌리면 test 가 실패하고, 다시 적용하면 통과하는지까지 확인합니다. verify-done 은 그 test 와 전체 test 실행 결과를 근거로 완료를 판정하며, 근거가 부족하면 완료로 인정하지 않습니다. 가끔만 실패하는 문제처럼 재현이 불안정하면 원인을 확정하지 못한 채 멈출 수 있습니다.
+
 ## Options
 
 <OptionTable />

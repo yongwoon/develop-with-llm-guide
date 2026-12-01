@@ -61,6 +61,25 @@ $ywc-incident-postmortem --client 어제 14시부터 40분간 API gateway 가 5x
 
 **결과물**: 질문에 답하면 `docs/postmortems/` 에 보고서가 생깁니다. 보고서에는 timeline, 근본 원인, 영향, 재발 방지 조치가 들어갑니다. 내부 정보를 뺀 고객용 요약 file 도 함께 생깁니다.
 
+### 회고 회의 전에 빈 template 받기
+
+장애 회고 회의에서 함께 채울 틀만 먼저 필요합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-incident-postmortem --template
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-incident-postmortem --template
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 질문 없이 빈 postmortem template 이 나옵니다. 팀에 file 로 공유하려면 `--format html` 을 더합니다.
+
 ## Options
 
 <OptionTable />

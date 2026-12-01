@@ -50,6 +50,25 @@ $ywc-confidence-gate Phase 3 skill page task 실행
 
 **결과물**: 판정 하나와 그 근거, 부족한 점이 대화에 나옵니다. 판정은 PROCEED(진행), REVIEW(보완 후 진행), STOP(중단) 중 하나입니다. file 은 만들지 않습니다.
 
+### 되돌리기 비싼 설계를 고르기 전
+
+DB schema 를 나눌지 정하기 직전입니다. 점수보다 근거가 충분한지를 봅니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-confidence-gate DB schema 를 서비스별로 나누는 설계
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-confidence-gate --assessment evidence DB schema 를 서비스별로 나누는 설계
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 진행, 재검토, 중단 중 어느 쪽인지와 그 근거가 나옵니다. Codex 의 `--assessment evidence` 는 숫자 점수 없이 근거와 판정만 냅니다. Claude Code 는 요청 문장으로 대상을 정합니다.
+
 ## Options
 
 <OptionTable />

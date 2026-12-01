@@ -45,6 +45,25 @@ $ywc-tdd-ritual Skill 색인에서 분류를 바꾸면 skill 개수 표시가 �
 
 **결과물**: 먼저 bug 를 재현하는 test 가 생기고, 실패하는 것을 확인합니다. 그다음 test 를 통과시키는 최소한의 수정이 들어가고, 마지막에 code 를 정리합니다.
 
+### 새 동작을 test 부터 만들기
+
+bug 가 아니라 새 기능입니다. 동작을 test 로 먼저 정하고 구현합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-tdd-ritual Skill 색인의 분류 filter 에 "전체" 선택지를 추가한다
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-tdd-ritual Skill 색인의 분류 filter 에 "전체" 선택지를 추가한다
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 먼저 실패하는 test 가 생기고, 그 test 를 통과시키는 최소 구현과 정리가 이어집니다. 여러 layer 의 code 를 한꺼번에 만들면서 test 를 먼저 쓰려면 <SkillLink name="ywc-code-gen" /> 의 `--tdd` 를 씁니다.
+
 ## Options
 
 <OptionTable />

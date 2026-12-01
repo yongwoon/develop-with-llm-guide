@@ -48,6 +48,25 @@ $ywc-security-audit --code src/middleware/auth/
 
 **결과물**: OWASP Top 10 기준의 취약점과 위협이 심각도별로 나옵니다. 지적마다 file 위치와 고치는 방향이 붙습니다.
 
+### release 전 점검 결과를 HTML 로 공유
+
+release 전에 application code 전체를 점검하고 팀에 보고서를 돌립니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-security-audit --code src/ --format html
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-security-audit --code src/ --format html
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 심각도별 보안 지적이 담긴 HTML 보고서 file 이 만들어집니다. `--code` 는 꼭 지정해야 합니다.
+
 ## Options
 
 <OptionTable />
