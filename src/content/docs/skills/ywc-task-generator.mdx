@@ -89,6 +89,25 @@ $ywc-task-generator docs/ywc-plans/20261028-option-table.md --mode llm --lang ko
 
 **결과물**: 먼저 분해 미리보기를 보여 줍니다. 이어서 `tasks/<task>/` 마다 README, 구현 체크리스트, 수동 테스트 계획을 만듭니다. 실행 순서는 `tasks/dependency-graph.md` 에 정리합니다. task 실행은 하지 않습니다.
 
+### spec 이 바뀌어 다른 디렉터리에 다시 나누기
+
+spec 이 크게 바뀌었습니다. 기존 tasks/ 는 남겨 두고 새 분해 결과를 비교합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-task-generator docs/ywc-plans/20261028-option-table.md --tasks-dir tasks-v2/ --mode human
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-task-generator docs/ywc-plans/20261028-option-table.md --tasks-dir tasks-v2/ --mode human
+```
+</TabItem>
+</Tabs>
+
+**결과물**: `tasks-v2/` 에 새 task 디렉터리와 의존 그래프가 생기고, 기존 `tasks/` 는 그대로입니다. `--mode human` 은 사람이 한 번에 맡기 좋은 크기로 나눕니다. Codex 는 `--preview-only` 로 나눌 목록만 먼저 볼 수도 있습니다.
+
 ## Options
 
 <OptionTable />

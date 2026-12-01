@@ -54,6 +54,25 @@ $ywc-auth-implement email·password 로그인과 Google OAuth 를 추가한다
 
 **결과물**: 먼저 session, 탈퇴, password 정책 같은 인증 정책을 묻습니다. 답에 맞는 library 를 추천하고 인증 code 를 만듭니다. 보안 검토와 E2E 확인 결과도 함께 나옵니다.
 
+### monorepo 의 API app 에만 인증 추가
+
+저장소 root 가 아닌 `apps/api` 에만 로그인 기능을 넣습니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-auth-implement --target-dir apps/api
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-auth-implement apps/api 에 email·password 로그인을 추가한다
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 지정한 app 기준으로 인증 정책을 묻고 구현 계획을 세웁니다. Claude Code 는 `--target-dir` 로, Codex 는 요청 문장으로 대상을 정합니다.
+
 ## Options
 
 <OptionTable />

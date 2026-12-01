@@ -52,6 +52,23 @@ $ywc-project-docs GitHub Pages 배포와 공개 가드 실패 시 대처를 담�
 
 **결과물**: `docs/` 아래에 운영 guide 문서가 생깁니다.
 
+### 쓰기 전에 구성만 미리 보기
+
+어떤 문서가 어디에 생기는지 먼저 확인합니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-project-docs architecture 문서 --dry-run
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 미리 보기 option 이 없습니다. 요청 문장에 만들 문서를 구체적으로 적어 실행합니다.
+</TabItem>
+</Tabs>
+
+**결과물**: file 은 만들지 않고, 만들 문서와 위치를 담은 계획만 나옵니다. 내용이 맞으면 `--dry-run` 을 빼고 다시 실행합니다.
+
 ## Options
 
 <OptionTable />

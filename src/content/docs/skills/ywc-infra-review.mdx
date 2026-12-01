@@ -52,6 +52,25 @@ $ywc-infra-review terraform-plan.txt 의 plan 결과
 
 **결과물**: IAM 권한, network 노출, state lock, 비용, 신뢰성 관점의 지적이 심각도별로 나옵니다. 지적마다 자원 위치와 고치는 방향이 붙습니다.
 
+### plan 을 뽑기 전에 module code 리뷰
+
+아직 `terraform plan` 을 저장하지 않았습니다. 이미 적용해 둔 compute module 의 code 를 먼저 봅니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-infra-review --scope infra/modules/compute
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-infra-review infra/modules/compute 의 Terraform code
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 지정한 module 의 IAM 권한, network 노출, 비용, 단일 장애점 같은 지적이 심각도별로 나옵니다. plan 결과가 있으면 `--plan-file` 쪽이 실제로 바뀌는 자원까지 볼 수 있습니다.
+
 ## Options
 
 <OptionTable />

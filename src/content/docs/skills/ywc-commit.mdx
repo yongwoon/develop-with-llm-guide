@@ -40,6 +40,25 @@ $ywc-commit 지금까지 한 작업 커밋하고 push 해줘
 
 **결과물**: 바뀐 file 을 확인해 관련된 것만 stage 합니다. 최근 commit 이력에 맞춘 message 로 커밋하고 push 합니다.
 
+### 일부 file 만 커밋하고 push 는 하지 않기
+
+여러 작업이 섞여 있습니다. 인증 관련 변경만 먼저 커밋해 둡니다.
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-commit authentication 관련 파일만 커밋만 해줘
+```
+</TabItem>
+<TabItem label="Codex">
+```text
+$ywc-commit authentication 관련 파일만 커밋만 해줘
+```
+</TabItem>
+</Tabs>
+
+**결과물**: 인증과 관련된 file 만 stage 해 커밋합니다. push 는 하지 않고, 나머지 변경은 working tree 에 그대로 남습니다. 이 skill 은 option 대신 요청 문장으로 범위와 push 여부를 정합니다.
+
 ## Options
 
 <OptionTable />
