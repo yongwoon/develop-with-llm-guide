@@ -7,7 +7,7 @@
 ## 담은 내용
 
 - **상황별 흐름 16개**: 새 project 시작, 작은 변경, PR 리뷰 대응처럼 상황에서 출발해 어떤 skill 을 어떤 순서로 쓰는지 보여 줍니다.
-- **Skill reference 63개**: skill 마다 언제 쓰는지, 호출 예시, Claude Code 와 Codex 의 option 표를 둡니다. Skill 색인에서 이름과 분류로 찾을 수 있습니다.
+- **Skill reference 66개**: skill 마다 언제 쓰는지, 호출 예시, Claude Code 와 Codex 의 option 표를 둡니다. Skill 색인에서 이름과 분류로 찾을 수 있습니다.
 - **Agents**: skill 이 일을 맡기는 agent 의 도구별 구성과, 어떤 skill 이 어떤 agent 를 쓰는지 정리합니다.
 - **시작하기**: 설치 방법과 두 도구의 차이를 설명합니다.
 - **사용 안내**: 자주 쓰는 명령, 헷갈리기 쉬운 skill 비교, 말로 부르기, 공통 option, 설정, 산출물 지도, 문제 해결, 이 사이트를 만든 실제 case 를 다룹니다.

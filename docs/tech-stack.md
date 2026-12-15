@@ -88,10 +88,10 @@ develop-with-llm-guide/
 - **이 구조인 이유**
   - `locales.root` 를 `ko` 로 두면 언어 prefix 없이 `/develop-with-llm-guide/flows/new-project/` 형태가 된다 (NG002).
   - flows / skills / agents 는 sidebar group 과 1:1 로 autogenerate 하고, 시작하기는 홈을 포함하도록 항목을 명시한다. 순서는 `sidebar.order` 로 정하며 Skill 색인(`skills/index.mdx`)은 order 0 으로 첫 항목에 고정한다.
-  - Skill reference group 은 `skills/index.mdx`(Skill 색인)를 첫 항목으로 두고, 그 아래 skill 63개를 이름순 평면 목록으로 둔다. 분류 하위 group 은 만들지 않는다. autogenerate 가 directory 단위만 지원하기 때문이며, 분류는 색인의 분류 열·필터와 SkillCard tag 로 제공한다 (spec 03-data Sidebar 구성).
+  - Skill reference group 은 `skills/index.mdx`(Skill 색인)를 첫 항목으로 두고, 그 아래 skill 66개를 이름순 평면 목록으로 둔다. 분류 하위 group 은 만들지 않는다. autogenerate 가 directory 단위만 지원하기 때문이며, 분류는 색인의 분류 열·필터와 SkillCard tag 로 제공한다 (spec 03-data Sidebar 구성).
   - `skills/` 를 skill 1개당 1 page 로 두는 이유는 두 가지다.
     - Pagefind 검색 결과가 skill 단위로 바로 연결된다.
-    - SC001(63개 전부 수록)의 진행률을 file 수로 확인할 수 있다. 이때 `index.mdx`(색인)는 세지 않는다.
+    - SC001(66개 전부 수록)의 진행률을 file 수로 확인할 수 있다. 이때 `index.mdx`(색인)는 세지 않는다.
   - 상세 목차는 `docs/specification/` 이 기준이다.
 - **예시 file**: `flows/new-project.mdx`, `skills/ywc-mission.mdx`
 - **공개 규칙**: `SKILL.md` 원문 복사 금지 (CN001). 본문은 직접 작성한다.

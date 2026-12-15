@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Guide page | `getting-started/` 와 홈 | 3 | 홈, 설치, 두 도구의 차이 |
 | Flow page | `flows/` | 16 | 02-features F-FLOW 표 |
-| Skill page | `skills/` | 63 | 02-features F-SKILL 표. 파일 이름은 skill 이름과 같다 (예: `ywc-mission`) |
+| Skill page | `skills/` | 66 | 02-features F-SKILL 표. 파일 이름은 skill 이름과 같다 (예: `ywc-mission`) |
 | Skill 색인 | `skills/index.mdx` | 1 | 02-features F-INDEX. 본문은 skill page frontmatter 에서 자동 생성한다 |
 | Agent page | `agents/` | 3 | 개요, 작업 agent, 자문·리뷰 agent |
 
@@ -154,7 +154,7 @@ schema 의 필드 단위 검증만으로 잡히지 않는 값은 build 시 아�
 |---|---|---|
 | 시작하기 | 1 | 이 guide 사용법, 설치, 두 도구의 차이 |
 | 상황별 흐름 | 2 | 번호 순서 (10–25) |
-| Skill reference | 3 | 첫 항목은 Skill 색인, 그 아래 skill 63개를 이름순 평면 목록으로 둔다 (`skills/` autogenerate). 분류 하위 group 은 만들지 않는다 |
+| Skill reference | 3 | 첫 항목은 Skill 색인, 그 아래 skill 66개를 이름순 평면 목록으로 둔다 (`skills/` autogenerate). 분류 하위 group 은 만들지 않는다 |
 | Agents | 4 | 개요, 작업 agent, 자문·리뷰 agent |
 
 - 분류는 Skill 색인의 분류 열·필터와 SkillCard 의 분류 tag 로 제공한다 (OQ-09 결정).
@@ -170,4 +170,4 @@ schema 의 필드 단위 검증만으로 잡히지 않는 값은 build 시 아�
 | 삭제 | skill page 를 삭제하고, Astro redirects 로 이전 경로를 Skill 색인으로 보낸다 |
 | 개명 | 새 이름으로 page 를 만들고, 이전 slug 를 새 page 로 redirect 한다 |
 
-- 이 spec 의 개수(skill 63, agent 17)는 문서상 기준값이다. 화면에 표시하는 개수는 content collection 에서 계산한 값을 쓴다.
+- 이 spec 의 개수(skill 66, agent 15)는 문서상 기준값이다. 화면에 표시하는 개수는 content collection 에서 계산한 값을 쓴다.
