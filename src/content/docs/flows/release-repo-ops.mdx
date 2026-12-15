@@ -35,8 +35,8 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 <FlowStep skill="ywc-changelog-release-notes" desc="git 이력과 PR 로 CHANGELOG 항목과 release note 를 씁니다." />
 <FlowStep skill="ywc-merge-dependabot" desc="쌓인 Dependabot PR 을 종류별로 묶어 일괄 병합합니다." optional />
 <FlowStep skill="ywc-release-fuzz" tools={['claude-code']} desc="release tag 를 검증 계약의 Fuzz 절로 fuzz 하고, 확인한 새 bug 만 issue 로 남깁니다." optional />
-<FlowStep skill="ywc-issue-triage" tools={['claude-code']} desc="GitHub issue·PR 의 분류와 상태 label 을 정리합니다." optional />
-<FlowStep skill="ywc-issue-intake" tools={['claude-code']} desc="ready-for-agent issue 하나를 자율 실행에 넘겨 draft PR 까지 만듭니다." optional />
+<FlowStep skill="ywc-issue-triage" desc="GitHub issue·PR 의 분류와 상태 label 을 정리합니다." optional />
+<FlowStep skill="ywc-issue-intake" desc="ready-for-agent issue 하나를 자율 실행에 넘겨 draft PR 까지 만듭니다." optional />
 </Flow>
 
 ## 릴리스 실행 예시
@@ -95,7 +95,7 @@ $ywc-merge-dependabot security
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 skill 이 없습니다. 대상 저장소의 fuzz workflow 를 직접 실행하고, 결과에서 새 bug 를 골라 issue 를 직접 만듭니다.
+ywc-release-fuzz 는 Claude Code 전용입니다. 대상 저장소의 fuzz workflow 를 직접 실행하고, 결과에서 새 bug 를 골라 issue 를 직접 만듭니다.
 </TabItem>
 </Tabs>
 
@@ -108,7 +108,9 @@ Codex 에는 이 skill 이 없습니다. 대상 저장소의 fuzz workflow 를 �
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 목록을 보며 label 을 직접 정리합니다.
+```text
+$ywc-issue-triage --dry-run
+```
 </TabItem>
 </Tabs>
 
@@ -121,7 +123,9 @@ Codex 에는 이 skill 이 없습니다. gh CLI 로 issue 목록을 보며 label
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮겨 `$ywc-agentic <목표> --mode llm --finish pr` 로 실행합니다.
+```text
+$ywc-issue-intake --issue <issue#>
+```
 </TabItem>
 </Tabs>
 
@@ -129,8 +133,8 @@ Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮
 
 - **3단계 <SkillLink name="ywc-merge-dependabot" />**: 처리할 Dependabot PR 이 없으면 건너뜁니다.
 - **4단계 <SkillLink name="ywc-release-fuzz" />**: 검증 계약에 Fuzz 절이 없거나 fuzz 할 release 가 없으면 건너뜁니다. Claude Code 전용이며 Codex 에서는 위 대체 방법을 씁니다.
-- **5단계 <SkillLink name="ywc-issue-triage" />**: 정리할 issue 가 없으면 건너뜁니다. Claude Code 전용이며 Codex 에서는 위 대체 방법을 씁니다.
-- **6단계 <SkillLink name="ywc-issue-intake" />**: ready-for-agent 로 분류한 issue 가 없거나 직접 구현할 issue 뿐이면 건너뜁니다. Claude Code 전용이며 Codex 에서는 위 대체 방법을 씁니다.
+- **5단계 <SkillLink name="ywc-issue-triage" />**: 정리할 issue 가 없으면 건너뜁니다.
+- **6단계 <SkillLink name="ywc-issue-intake" />**: ready-for-agent 로 분류한 issue 가 없거나 직접 구현할 issue 뿐이면 건너뜁니다.
 
 ## 관련 흐름
 

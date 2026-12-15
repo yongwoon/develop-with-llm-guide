@@ -14,7 +14,7 @@ develop-with-llm-guide 는 private 저장소 `develop-with-llm` 이 배포하는
   | 구분 | Claude Code | Codex |
   |---|---|---|
   | skill 수 | 62개 | 59개 |
-  | 한쪽에만 있는 skill | `ywc-adr`, `ywc-issue-triage`, `ywc-manual-wizard`, `ywc-resolve-conflict` | `ywc-blast-radius` |
+  | 한쪽에만 있는 skill | `ywc-adr`, `ywc-manual-wizard`, `ywc-release-fuzz`, `ywc-resolve-conflict` | `ywc-blast-radius` |
   | agent 수 | 13개 | 11개 |
   | 호출 표기 | `/ywc-…` | `$ywc-…` |
 
