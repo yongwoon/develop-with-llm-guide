@@ -96,7 +96,7 @@ $ywc-setup --scope project --lang ko --lang-pr ja
 | 상황 | 방법 |
 |---|---|
 | 처음 설정하거나 값을 바꿀 때 | <SkillLink name="ywc-setup" />. 값을 검사하고, 별칭을 코드로 바꾸고, file 의 다른 key 는 그대로 둡니다. 저장한 경로와 JSON 을 보여 줍니다. |
-| 무엇을 설정할지 고르고 싶을 때 | Claude Code 에서는 `--scope` 만 주고 실행합니다. 설정할 항목을 고르게 한 뒤 고른 것만 묻습니다. `--scope` 도 없으면 저장 범위부터 묻습니다. Codex 에서는 `--scope` 외에 저장할 값을 하나 이상 함께 줍니다. |
+| 무엇을 설정할지 고르고 싶을 때 | `--scope` 만 주고 실행합니다. 설정할 항목을 고르게 한 뒤 고른 것만 묻습니다. `--scope` 도 없으면 저장 범위부터 묻습니다. |
 | key 를 지우거나 여러 값을 한 번에 정리할 때 | file 을 직접 고칩니다. 위 표의 key 이름과 코드를 그대로 씁니다. |
 | ywc-setup 이 다루지 않는 key (아래 Codex 의 `subagentModelPolicy`) | file 을 직접 고칩니다. |
 | 이번 한 번만 다른 값을 쓸 때 | 설정을 바꾸지 않고 각 skill 의 option 을 씁니다. |
@@ -116,7 +116,7 @@ $ywc-setup --scope project --lang ko --lang-pr ja
 | 저장 file | `.claude/settings.local.json` | `.codex/settings.local.json` |
 | 정책 key | `taskExecutor` 아래 `externalSpecUrls` | `ywDevSequentialExecutor` 아래 `externalSpecUrls` |
 | 허용 목록 key | 같은 곳의 `externalSpecUrlAllowlist` | 같은 곳의 `externalSpecUrlAllowlist` |
-| `--non-interactive` 로 실행했는데 정한 값이 없을 때 | 묻지 않고 이번 실행만 `deny` 로 처리합니다. 저장하지 않습니다. | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. |
+| `--non-interactive` 로 실행했는데 정한 값이 없을 때 | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. |
 
 Claude Code 의 예입니다. file 의 다른 key 는 그대로 둡니다.
 

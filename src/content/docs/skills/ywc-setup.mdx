@@ -15,7 +15,7 @@ options:
     default: 물어봄
     when: 저장 위치를 정합니다. project 는 저장소 안 설정 file 로 공동 작업자와 공유하고, user 는 내 home 의 설정으로 모든 project 에 적용합니다.
     tools: [claude-code, codex]
-    note: Codex 에서는 --scope 외에 저장할 값을 하나 이상 줍니다.
+    note: --scope 만 주면 이번에 설정할 항목을 먼저 고르게 합니다.
   - name: --lang
     format: "ko|ja|en"
     when: 모든 skill 의 기본 언어를 정합니다.
@@ -36,7 +36,7 @@ options:
     format: "[a-z0-9]{2,4}"
     when: 여러 사람이 task 를 만들 때 번호가 겹치지 않게 붙일 이니셜을 정합니다.
     tools: [claude-code, codex]
-    note: 사람마다 다른 값이라 --scope 와 관계없이 항상 사용자 단위에 저장합니다. Codex 에서는 --scope project 와 함께 주면 거부합니다.
+    note: 사람마다 다른 값이라 --scope 와 관계없이 항상 사용자 단위에 저장합니다.
   - name: --granularity
     format: "human|llm"
     when: ywc-task-generator 의 기본 task 크기를 정합니다.

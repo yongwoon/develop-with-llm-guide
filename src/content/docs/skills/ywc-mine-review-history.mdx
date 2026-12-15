@@ -18,12 +18,7 @@ options:
     format: "<N>"
     default: 물어봄 (200 권장)
     when: 최근에 병합된 PR 을 몇 개까지 볼지 정합니다.
-    tools: [claude-code]
-  - name: --limit
-    format: "<N>"
-    default: "200"
-    when: 최근에 병합된 PR 을 몇 개까지 볼지 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --since
     format: "<YYYY-MM-DD>"
     when: 이 날짜 이후에 병합된 PR 만 봅니다. --limit 은 상한으로 함께 적용됩니다.

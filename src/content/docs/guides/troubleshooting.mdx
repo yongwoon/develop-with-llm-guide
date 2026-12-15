@@ -19,7 +19,7 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 | Codex 에서 `$ywc-...` 를 찾지 못함 | `~/.codex/skills/` 에 있는지, Claude Code 전용 skill 인지 | 아래 [Codex 에서 호출이 안 됨](#codex-에서-호출이-안-됨) |
 | PR·CI·병합 skill 이 실패함 | `gh auth status` | `gh auth login` |
 | executor 가 중간에 끊김 | 같은 명령을 다시 실행 | 이어서 할지 묻는 질문에 답합니다 |
-| ywc-agentic 이 남은 task 가 있다며 멈춤 | tasks/ 의 남은 task 가 이번 목표의 것인지 | 이어 가려면 `--resume`, 아니면 옮기거나 `--tasks-dir` 변경 |
+| ywc-agentic 이 남은 task 가 있다며 멈춤 | task 디렉터리(기본 `tasks/agentic/<slug>/`)의 남은 task 가 이번 목표의 것인지 | 이어 가려면 `--resume`, 아니면 옮기거나 `--tasks-dir` 변경 |
 | ywc-agentic 이 PR 전에 검증 기록이 없다며 멈춤 | 바뀐 영역의 검증을 실행했는지 | 검증 후 `--resume`, 또는 `--waive-evidence` |
 | executor 가 시작하지 않음 | working tree, 현재 branch | commit·stash 후 base branch 에서 실행 |
 | PR 리뷰 대응이 bot 재확인 횟수를 다 썼다며 끝남 | 아직 처리하지 않은 리뷰가 남았는지 | 아래 [PR 리뷰 대응이 반복 횟수 상한에서 멈춤](#pr-리뷰-대응이-반복-횟수-상한에서-멈춤) |
@@ -84,7 +84,7 @@ gh auth login    # 인증
 
 ## ywc-agentic 이 시작하거나 끝내기 전에 멈춤
 
-<SkillLink name="ywc-agentic" /> 은 남은 task 를 알아서 이어 가지 않습니다. `--resume` 없이 실행했는데 tasks/ 에 끝나지 않은 task 가 있으면, 다른 목표의 task 를 섞지 않도록 아무것도 바꾸기 전에 목록을 보여 주고 멈춥니다.
+<SkillLink name="ywc-agentic" /> 은 남은 task 를 알아서 이어 가지 않습니다. `--resume` 없이 실행했는데 task 디렉터리(기본 `tasks/agentic/<slug>/`)에 끝나지 않은 task 가 있으면, 다른 목표의 task 를 섞지 않도록 아무것도 바꾸기 전에 목록을 보여 주고 멈춥니다.
 
 - 이번 목표의 task 라면 `--resume` 을 줘서 다시 실행합니다. `--spec` 과는 함께 쓸 수 없습니다.
 - 다른 작업의 task 라면 그 task 를 끝내거나 다른 곳으로 옮기고, 또는 `--tasks-dir` 로 다른 디렉터리를 지정합니다.

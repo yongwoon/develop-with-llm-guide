@@ -48,22 +48,12 @@ options:
     format: "<branch>"
     default: 현재 branch (main, develop, master 중 하나여야 함)
     when: worktree 를 만들고 병합할 base branch 를 정합니다.
-    tools: [claude-code]
-  - name: --base-branch
-    format: "<branch>"
-    default: 설정값. 없으면 저장소에서 추정
-    when: worktree 를 만들고 병합할 base branch 를 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --pr-lang
     format: "<lang>"
     default: CLAUDE.md·AGENTS.md 에서 추정
     when: PR 제목과 설명의 언어를 정합니다.
-    tools: [claude-code]
-  - name: --pr-lang
-    format: "<lang>"
-    default: 설정값
-    when: PR 제목과 설명의 언어를 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --tasks-dir
     format: "<path>"
     default: tasks/

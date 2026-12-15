@@ -46,12 +46,7 @@ options:
     format: "<branch>"
     default: develop, main, master 순으로 자동 선택
     when: 병합할 base branch 를 직접 정합니다.
-    tools: [claude-code]
-  - name: --base-branch
-    format: "<branch>"
-    default: 설정값. 없으면 저장소에서 추정
-    when: 병합할 base branch 를 직접 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --pr-lang
     format: "<lang>"
     default: 설정값

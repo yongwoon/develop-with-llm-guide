@@ -12,7 +12,7 @@
 | Skill 색인 | `skills/index.mdx` | 1 | 02-features F-INDEX. 본문은 skill page frontmatter 에서 자동 생성한다 |
 | Agent page | `agents/` | 3 | 개요, 작업 agent, 자문·리뷰 agent |
 
-합계는 86 page 다.
+합계는 89 page 다.
 
 ## 공통 frontmatter
 
