@@ -47,3 +47,28 @@
 | Title | What it delivers | Blocked by | Ownership | Shared Surfaces | Conflicts With | Task Verify |
 |---|---|---|---|---|---|---|
 | yw-000003-010-ui-option-values-final-gate | option format·default·tools fixes on 9 skill pages + 4 guide/flow pages, 03-data.md:15 → 89, option comparison table in PR notes, AC1–AC21 gate | yw-000002-060 | rows named in FR-3 Iteration 13 bullet, 03-data.md:15 | skill frontmatter options | none | AC21 → 0/2/1/1, fresh-check, build 98, guard |
+- Phase: Resume Mode / Re-plan (Iteration 13) → Tasks (yw-000003-010) → Execute → Evaluate
+- Executor invocation: ywc-sequential-executor yw-000003-010..yw-000003-010 --tasks-dir tasks/agentic/sync-2026-12-15 --local-merge --base-branch "content/sync-2026-12-15" --non-interactive --resume-disposition resume --no-review --no-final-review
+- Tasks completed: 1/1
+- ywc-impl-review: PASS
+  - Review evidence: a31ab7f0373905623668df7bae39db400cdfaa60..601820f85174beb68472325b0781e50d7f6cba35; Fan-out depth: full (mixed .mdx/.md diff, lite conditions not met); Phase 1 lanes: 5 of 5 completed (security inline), Gap Hunt completed, all Unread ranges: none; Completion Status DONE
+  - Non-counted: 6 Medium / 4 Low (stale guide prose: guides/common-options.mdx --tasks-dir intro, guides/configuration.mdx initials and baseBranch rows, skills/ywc-spec-ready.mdx --suggestions, flows/session-skill-management.mdx skill-author example; AC strength) — recorded as residual items for the PR
+- ywc-verify-done: GREEN
+  - Verify evidence: pnpm build → exit 0
+  - Verify evidence: pnpm guard → exit 0
+  - Verify evidence: FRESH_CHECK_SOURCE=<snapshot>/src pnpm fresh-check → exit 0
+- Oracle criteria: MET at 601820f85174beb68472325b0781e50d7f6cba35
+  - AC1–AC9, AC11–AC21: met — QA lane re-ran every AC command (AC21 0/2/1/1, AC20 table 61 rows = 59 + 2), fresh build/guard/fresh-check above
+  - AC10: met — pnpm preview pagefind search "ywc-release-fuzz" returns skills/ywc-release-fuzz/ at rank 1
+  - SC002: met — Design lane compared changed option rows with both tools' 2026-12-15 Arguments tables, no divergence
+  - ywc-impl-review DONE: met — Completion Status DONE (0 counted Critical/High)
+  - ywc-verify-done green: met — evidence above
+- Success Oracle:
+  - Target: guide synced to develop-with-llm 2026-12-15 sources (Claude Code 1.0.1 / Codex 0.16.217-candidate.217), FR-1..FR-8
+  - Quality threshold: AC1–AC21 pass, ywc-impl-review DONE, ywc-verify-done green
+  - Evidence required: pnpm fresh-check, pnpm build (98 pages), pnpm guard, AC greps, AC20 table 61 rows, AC10 search rank 1
+  - Stop condition: NEEDS_CONTEXT, identical re-plan scope, two consecutive non-decreasing CRITICAL/HIGH counts, max 3 iterations, merge conflict
+  - Defaulted assumptions: none
+- Run Evidence: omitted — no architecture-invariants.yaml manifest discovered this iteration
+- Rulings: 2 — PR comparison table limited to Iteration 13 rows; Layer 3 N/A (no suite command)
+- Learning candidate: none
