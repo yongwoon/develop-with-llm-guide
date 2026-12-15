@@ -42,8 +42,8 @@ options:
     default: sequential
     when: bot 리뷰 지적을 고친 뒤 CI 를 다시 확인하는 방식을 정합니다. sequential 은 매번 다시 확인합니다.
     tools: [claude-code, codex]
-    note: Claude Code 에서는 parallel 도 sequential 과 같게 동작합니다.
-excludedOptions: { claude-code: [--defer-push, --keep-branch, --worktree-path], codex: [--defer-push, --keep-branch] }
+    note: parallel 도 sequential 과 같게 동작합니다.
+excludedOptions: { claude-code: [--defer-push, --keep-branch, --worktree-path], codex: [--defer-push, --keep-branch, --worktree-path] }
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';

@@ -30,7 +30,7 @@ skill 이름을 누르면 skill page 의 option 표로 갈 수 있습니다. 한
 
 | 하고 싶은 일 | Claude Code | Codex | 흐름 |
 |---|---|---|---|
-| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge` | `$ywc-task-executor <start>..<end> --delivery local-merge` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
+| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge` | `$ywc-task-executor <start>..<end> --local-merge` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
 | task 를 병렬로 실행해 PR 하나로 (<SkillLink name="ywc-parallel-executor" />) | `/ywc-parallel-executor <start>..<end> --aggregate-pr` | `$ywc-parallel-executor <start>..<end> --aggregate-pr` | [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/) |
 | task 없이 spec 에서 바로 구현 (<SkillLink name="ywc-code-gen" />) | `/ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | `$ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
 | 목표 하나만 주고 PR 까지 (<SkillLink name="ywc-agentic" />) | `/ywc-agentic <목표> --mode llm --finish pr` | `$ywc-agentic <목표> --mode llm --finish pr` | [목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/) |

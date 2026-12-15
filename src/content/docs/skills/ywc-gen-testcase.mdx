@@ -24,7 +24,7 @@ options:
     when: 테스트시트를 둘 디렉터리를 바꿉니다.
     tools: [claude-code, codex]
   - name: --lang
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     default: 문서 언어 설정값
     when: 테스트시트 문장의 언어를 정합니다.
     tools: [claude-code, codex]
@@ -75,16 +75,16 @@ options:
   - name: --non-interactive
     format: flag
     when: 추가 질문 없이 만듭니다. git 범위를 쓸 때는 아래 두 정책 option 도 줍니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --range-pr-policy
     format: "keep-range|stop"
     when: git 범위가 PR 과 겹칠 때 범위를 그대로 쓸지(keep-range) 멈출지(stop) 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
     note: --non-interactive 로 git 범위를 쓸 때 필요합니다.
   - name: --low-quality-policy
     format: "proceed|stop"
     when: 범위 안의 commit 제목 대부분이 내용을 알기 어려울 때 경고와 함께 진행할지(proceed) 멈출지(stop) 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
     note: --non-interactive 로 git 범위를 쓸 때 필요합니다.
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';

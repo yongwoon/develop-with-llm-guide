@@ -13,7 +13,7 @@ options:
     format: 자유 문장
     when: 이루려는 목표를 문장으로 적습니다.
     tools: [claude-code, codex]
-    note: Claude Code 는 --spec 을 주면 생략할 수 있습니다.
+    note: --spec 을 주면 생략할 수 있습니다.
   - name: --goal
     format: '"<text>"'
     when: 목표를 option 으로 줄 때 씁니다. <goal> 과 둘 다 있으면 <goal> 을 씁니다.
@@ -42,6 +42,10 @@ options:
     when: 계획 단계를 건너뛰고 이미 있는 tasks/ 에서 이어 갑니다. 이어 가기는 이 flag 를 줄 때만 합니다.
     tools: [claude-code, codex]
     note: 남은 task 가 있어도 자동으로 이어 가지 않습니다. --resume 없이 실행하면 남은 task 목록을 보여 주고 멈춥니다. --spec 과 함께 쓸 수 없습니다.
+  - name: --stop-after
+    format: plan
+    when: plan 이 확정된 시점에 멈춰 branch 를 만들기 전에 사람이 plan 을 검토하게 합니다. 이어서 진행하려면 --resume 을 씁니다.
+    tools: [claude-code, codex]
   - name: --mode
     format: "human|llm"
     when: task 크기를 정해 ywc-task-generator 에 넘깁니다. human 은 사람이 할 단위, llm 은 LLM 이 한 번에 처리할 단위입니다.
@@ -74,7 +78,7 @@ options:
   - name: --waive-evidence
     format: '"<reason>"'
     when: 마무리 전 검증 기록 확인에서 멈춘 run 을, 이유를 남기고 그대로 PR 이나 병합까지 진행합니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
     note: --resume 과 --finish pr 또는 --finish merge 를 함께 줄 때만 받습니다. 이유는 괄호 없이 한 줄, 200자 이내로 적고 진행 기록에 남습니다. 확인이 통과하면 쓰이지 않습니다.
   - name: --dry-run
     format: flag
@@ -84,30 +88,6 @@ options:
     format: flag
     when: 단계 제목과 최종 보고만 짧게 받습니다.
     tools: [claude-code, codex]
-  - name: --non-interactive
-    format: flag
-    when: 질문 없이 실행합니다. 필요한 값이 빠지면 실행하지 않고 그 상태를 돌려줍니다.
-    tools: [codex]
-  - name: --suggestions
-    format: "apply|defer"
-    when: --non-interactive 에서 spec 다듬기 뒤 남은 개선 제안의 처리 방식을 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --resume-disposition
-    format: "resume|stop"
-    when: --non-interactive 에서 이전 실행 기록을 이어 갈지(resume) 멈출지(stop) 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --lang
-    format: "<code>"
-    when: --non-interactive 에서 task 문서 언어를 정합니다. 언어 설정값이 없을 때 필요합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --pr-list-summary
-    format: "include|omit"
-    when: --non-interactive 의 per-task-pr 전달에서 마지막 PR 에 병합된 PR 목록을 넣을지 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께 씁니다.
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -159,7 +139,7 @@ $ywc-agentic --resume --finish pr
 
 ### 검증 기록 없이 마무리 (--waive-evidence)
 
-Claude Code 에서는 PR 이나 병합 전에, 바뀐 영역에 통과한 검증 기록이 있는지 확인합니다. 기록이 없어 멈췄지만 이번에는 이유를 남기고 진행하기로 했습니다.
+PR 이나 병합 전에, 바뀐 영역에 통과한 검증 기록이 있는지 확인합니다. 기록이 없어 멈췄지만 이번에는 이유를 남기고 진행하기로 했습니다.
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
@@ -168,7 +148,9 @@ Claude Code 에서는 PR 이나 병합 전에, 바뀐 영역에 통과한 검증
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 option 이 없습니다.
+```text
+$ywc-agentic --resume --finish pr --waive-evidence "문서만 바뀌어 검증 대상이 없음"
+```
 </TabItem>
 </Tabs>
 

@@ -29,27 +29,23 @@ git 저장소 밖에서 project 범위로 저장하면 현재 디렉터리에 fi
 
 | key | 값 | ywc-setup option | 쓰는 skill |
 |---|---|---|---|
-| `lang` | `ko`, `ja`, `en`, `zh`, `es` | `--lang` | 언어를 정하는 모든 skill 의 기본 언어 |
+| `lang` | `ko`, `ja`, `en` | `--lang` | 언어를 정하는 모든 skill 의 기본 언어 |
 | `lang.doc` | 같은 코드 | `--lang-doc` | 문서를 만드는 skill: <SkillLink name="ywc-spec-writer" />, <SkillLink name="ywc-project-docs" />, <SkillLink name="ywc-spec-ready" />, <SkillLink name="ywc-auth-implement" />, <SkillLink name="ywc-incident-postmortem" />, <SkillLink name="ywc-gen-testcase" /> |
 | `lang.task` | 같은 코드 | `--lang-task` | <SkillLink name="ywc-task-generator" /> 의 task 문서 |
 | `lang.pr` | 같은 코드 | `--lang-pr` | <SkillLink name="ywc-create-pr" /> 의 PR 제목과 설명 |
 | `initials` | 소문자·숫자 2~4자 | `--initials` | <SkillLink name="ywc-task-generator" /> 가 task 번호에 붙이는 이니셜. Codex 에서는 사용자 설정 file 의 값만 읽고, 저장소 설정 file 의 값은 쓰지 않습니다. |
 | `granularity` | `human`, `llm` | `--granularity` | <SkillLink name="ywc-task-generator" /> 의 기본 task 크기 (`--mode` 의 기본값) |
-| `baseBranch` | branch 이름 | `--base-branch` | PR 과 병합의 대상 branch. <SkillLink name="ywc-create-pr" />, <SkillLink name="ywc-finish-branch" />, <SkillLink name="ywc-agentic" />, Codex 의 executor 가 씁니다. Claude Code 의 executor 는 이 값을 쓰지 않고, `--base-branch` 가 없으면 각 skill page 의 기본값(예: develop → main → master 순, 또는 현재 branch)을 따릅니다 |
+| `baseBranch` | branch 이름 | `--base-branch` | PR 과 병합의 대상 branch. <SkillLink name="ywc-create-pr" />, <SkillLink name="ywc-finish-branch" />, <SkillLink name="ywc-agentic" /> 가 씁니다. 두 도구의 executor 는 이 값을 쓰지 않고, `--base-branch` 가 없으면 각 skill page 의 기본값(예: develop → main → master 순, 또는 현재 branch)을 따릅니다 |
 
 ### 언어 코드와 별칭
 
-입력할 때는 별칭도 받지만 file 에는 아래 다섯 코드만 저장됩니다. 직접 file 을 고칠 때도 이 코드로 적습니다.
+입력할 때는 별칭도 받지만 file 에는 아래 세 코드만 저장됩니다. 직접 file 을 고칠 때도 이 코드로 적습니다.
 
 | 코드 | 언어 | 받는 별칭 |
 |---|---|---|
 | `ko` | 한국어 | `kr`, `korean`, `한국어` |
 | `ja` | 일본어 | `jp`, `japanese`, `日本語` |
 | `en` | 영어 | `english`, `eng` |
-| `zh` | 중국어 | `chinese`, `中文`, `zh-cn`, `zh-tw` |
-| `es` | 스페인어 | `spanish`, `español`, `espanol` |
-
-`zh-cn` 과 `zh-tw` 는 모두 `zh` 로 저장됩니다. 번체·간체 구분이 필요하면 실행할 때 따로 요청합니다.
 
 ## 어떤 값이 적용되는지
 

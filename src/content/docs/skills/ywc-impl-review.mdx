@@ -13,11 +13,7 @@ options:
   - name: --spec
     format: "<path>"
     when: 대조할 spec file 을 줍니다. 생략하면 spec 대응표 없이 리뷰합니다.
-    tools: [claude-code]
-  - name: --spec
-    format: "<path>"
-    when: 대조할 spec file 을 줍니다. 반드시 줍니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --code
     format: "<path>"
     when: 리뷰할 code 경로를 줍니다.
