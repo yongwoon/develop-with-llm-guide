@@ -117,7 +117,7 @@ task 가 순서대로 이어지면 <SkillLink name="ywc-sequential-executor" />,
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-task-executor 000003-010..000003-050 --delivery local-merge
+$ywc-task-executor 000003-010..000003-050 --local-merge
 $ywc-sequential-executor 000003-010..000003-050 --local-merge
 $ywc-parallel-executor 000004-010..000004-030 --aggregate-pr
 $ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd

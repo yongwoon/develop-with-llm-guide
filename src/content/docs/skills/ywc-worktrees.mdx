@@ -57,7 +57,7 @@ options:
     format: flag
     when: prune 에서 worktree 만 지우고 branch 는 남깁니다.
     tools: [claude-code, codex]
-excludedOptions: { codex: [--state-file, --repo-common-dir, --expected-operation] }
+excludedOptions: { claude-code: [--state-file, --repo-common-dir, --expected-operation], codex: [--state-file, --repo-common-dir, --expected-operation] }
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';

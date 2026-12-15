@@ -82,11 +82,6 @@ options:
     when: --non-interactive 에서 남은 개선 제안의 처리 방식을 정합니다. apply 는 한 번 더 반영하고, defer 는 미룹니다.
     tools: [codex]
     note: --non-interactive 와 함께 씁니다. 개선 제안이 남았을 때만 필요합니다.
-  - name: --review-execution
-    format: "auto|inline|parallel"
-    default: parallel
-    when: 매 반복의 검토 진행 방식을 고릅니다.
-    tools: [codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';

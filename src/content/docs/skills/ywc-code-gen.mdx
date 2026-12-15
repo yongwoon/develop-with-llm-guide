@@ -35,11 +35,7 @@ options:
     format: flag
     when: 마지막 구현 리뷰를 건너뜁니다. 리뷰를 따로 돌릴 계획일 때 씁니다.
     tools: [claude-code, codex]
-    note: 인증·결제처럼 중요한(critical) 변경으로 판단되면 이 flag 를 줘도 리뷰합니다. Claude Code 에서는 --review 와 함께 쓸 수 없습니다.
-  - name: --manifest
-    format: "<repository-relative-path>"
-    when: architecture 규약 file 이 있으면 경로를 줍니다. 생성할 code 가 규약을 따르게 합니다.
-    tools: [codex]
+    note: 인증·결제처럼 중요한(critical) 변경으로 판단되면 이 flag 를 줘도 리뷰합니다. --review 와 함께 쓸 수 없습니다.
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';

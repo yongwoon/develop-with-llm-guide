@@ -17,19 +17,19 @@ options:
     tools: [claude-code, codex]
     note: Codex 에서는 --scope 외에 저장할 값을 하나 이상 줍니다.
   - name: --lang
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: 모든 skill 의 기본 언어를 정합니다.
     tools: [claude-code, codex]
   - name: --lang-doc
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: 문서를 만드는 skill 의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --lang-task
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: ywc-task-generator 가 쓰는 task 문서의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --lang-pr
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: PR 제목과 설명의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --initials
