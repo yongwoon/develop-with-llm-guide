@@ -57,7 +57,7 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-sequential-executor" /> | `tasks/` 의 task 를 순서대로 병합까지 진행할 때 | task 별 commit·병합, `tasks/completed/<task>/` | 독립 task 가 많으면 <SkillLink name="ywc-parallel-executor" /> |
 | <SkillLink name="ywc-parallel-executor" /> | 서로 독립인 task 를 git worktree 로 동시에 돌릴 때. 의존 그래프가 있어야 합니다 | task 별 commit·병합, `tasks/completed/<task>/` | 차례로 이어지는 task 면 <SkillLink name="ywc-sequential-executor" /> |
 | <SkillLink name="ywc-task-executor" /> | 순차·병렬을 직접 정하지 않고 맡길 때 | 고른 방식과 해당 executor 의 결과 | 방식을 정했으면 위 두 skill 을 직접 |
-| <SkillLink name="ywc-agentic" /> | 목표 문장 하나로 계획부터 구현·평가까지 맡길 때 | 계획, `tasks/`, `tasks/agentic-log.md` | 단계마다 확인하려면 <SkillLink name="ywc-plan" /> 부터 하나씩 |
+| <SkillLink name="ywc-agentic" /> | 목표 문장 하나로 계획부터 구현·평가까지 맡길 때 | 계획, `tasks/agentic/<slug>/`, 그 안의 `agentic-log.md` | 단계마다 확인하려면 <SkillLink name="ywc-plan" /> 부터 하나씩 |
 | <SkillLink name="ywc-issue-intake" /> | ready-for-agent 로 분류한 GitHub issue 를 agent 에게 맡길 때 | draft PR, issue 의 PR 연결 comment | issue 없이 목표 문장뿐이면 <SkillLink name="ywc-agentic" /> |
 | <SkillLink name="ywc-code-gen" /> | task 디렉터리 없이 spec 에서 바로 여러 층의 code 를 만들 때 | backend·frontend·test code | task 로 나눠 두었으면 executor |
 | <SkillLink name="ywc-team-assemble" /> | task 그래프 없이 역할별 agent 팀에 나눠 맡기고 싶다고 분명히 요청할 때 | 역할별 결과를 모은 보고 | `tasks/` 가 있으면 <SkillLink name="ywc-parallel-executor" /> |

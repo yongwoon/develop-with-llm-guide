@@ -29,13 +29,8 @@ options:
   - name: --max-iterations
     format: "<n>"
     default: "5"
-    when: 검토와 수정을 되풀이할 최대 횟수를 정합니다.
-    tools: [claude-code]
-  - name: --max-iterations
-    format: "<n>"
-    default: "4"
     when: 검토와 수정을 되풀이할 최대 횟수를 정합니다. 1 이상이어야 합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --max-advisor-calls
     format: "<n>"
     default: "4"
@@ -45,12 +40,7 @@ options:
     format: "<path>"
     default: "<spec 디렉터리>/<slug>.spec-ready-log.md"
     when: 반복 기록을 남길 file 경로를 바꿉니다.
-    tools: [claude-code]
-  - name: --log
-    format: "<path>"
-    default: docs/ywc-plans/<slug>.spec-ready-log.md
-    when: 반복 기록을 남길 file 경로를 바꿉니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --dry-run
     format: flag
     when: 실제로 실행하기 전에 실행될 명령 순서만 확인합니다. file 은 쓰지 않습니다.

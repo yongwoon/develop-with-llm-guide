@@ -9,7 +9,7 @@ titleBlock:
   steps: 1
   required: 1
   optional: 0
-  outputs: [docs/ywc-plans/, tasks/, tasks/agentic-log.md]
+  outputs: [docs/ywc-plans/, tasks/agentic/<slug>/, tasks/agentic/<slug>/agentic-log.md]
 sidebar:
   order: 14
   label: 14 목표 하나로 자율 실행
@@ -50,7 +50,7 @@ $ywc-agentic skill 색인에 분류 filter 를 추가한다 --mode llm --finish 
 </TabItem>
 </Tabs>
 
-실행 기록은 `tasks/agentic-log.md` 에 남습니다. 중간에 멈췄다면 `--resume` 으로 이어서 진행합니다.
+실행 기록은 `tasks/agentic/<slug>/agentic-log.md` 에 남습니다. 중간에 멈췄다면 `--resume` 으로 이어서 진행합니다.
 
 ## 건너뛸 수 있는 조건
 
