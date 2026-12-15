@@ -1,0 +1,122 @@
+---
+title: ywc-release-fuzz
+description: release tag(또는 현재 branch HEAD)를 검증 계약의 Fuzz 절에 따라 fuzz 하고, 확인한 새 bug 만 issue 로 남깁니다. "release fuzz", "이 tag 를 fuzz 해줘" 요청에 씁니다.
+kind: skill
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1 }
+category: test
+tools: [claude-code]
+summary: release 하나를 검증 계약의 Fuzz 절에 따라 fuzz 하고, 확인한 새 bug 만 issue 로 남깁니다.
+outputs: [fuzz 결과 보고, 확인을 받은 새 bug issue]
+next: [ywc-issue-triage]
+options:
+  - name: --ref
+    format: "<tag>"
+    default: --local 이면 현재 branch HEAD
+    when: fuzz 할 release tag 를 고릅니다.
+    tools: [claude-code]
+    note: runner 실행에서는 반드시 줍니다.
+  - name: --repo
+    format: "<owner/repo>"
+    default: 현재 저장소
+    when: 다른 저장소의 release 를 fuzz 합니다.
+    tools: [claude-code]
+    note: --local 과 함께 쓸 수 없습니다.
+  - name: --surface
+    format: "<name>"
+    default: 검증 계약이 하나면 그 화면
+    when: 검증 계약(화면)이 여러 개일 때 대상을 고릅니다.
+    tools: [claude-code]
+  - name: --seed
+    format: "<n>"
+    default: 새로 만든 값 (보고에 남습니다)
+    when: 지난번과 같은 순서·입력으로 다시 fuzz 할 때 씁니다. 0 에서 2147483647 사이의 정수입니다.
+    tools: [claude-code]
+  - name: --dry-run
+    format: flag
+    when: 실행 계획만 보고 멈춥니다. 아무것도 띄우지 않습니다.
+    tools: [claude-code]
+  - name: --local
+    format: flag
+    when: 전용 runner 대신 이 기기의 Docker 에서 fuzz 합니다. commit 하지 않은 변경은 대상이 아닙니다.
+    tools: [claude-code]
+  - name: --file-issues
+    format: flag
+    when: --local 실행에서도 확인한 새 bug 를 issue 로 남깁니다.
+    tools: [claude-code]
+    note: --local 과 함께, origin 과 같은 commit 을 가리키는 --ref tag 가 필요합니다.
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import SkillCard from '../../../components/SkillCard.astro';
+import OptionTable from '../../../components/OptionTable.astro';
+import SkillLink from '../../../components/SkillLink.astro';
+import VerifiedStamp from '../../../components/VerifiedStamp.astro';
+
+<SkillCard />
+
+## 사용 case
+
+먼저 <SkillLink name="ywc-verification-map" /> 으로 만든 검증 계약에 Fuzz 절이 있어야 합니다. 실행 전에 무엇을 띄우고 어떤 기능을 fuzz 할지 실행 계획을 보여 주고, 행마다 승인을 받습니다. issue 도 하나씩 확인을 받은 것만 만듭니다.
+
+### release tag 를 fuzz
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-release-fuzz --ref v1.4.0
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. 대상 저장소의 fuzz workflow 를 직접 실행하고, 결과에서 새 bug 를 골라 issue 를 직접 만듭니다.
+</TabItem>
+</Tabs>
+
+**결과물**: 승인한 기능별 판정과 seed 가 담긴 보고가 나옵니다. 새 bug 후보는 하나씩 확인을 받아 issue 로 만들고, 이미 있는 issue 와 겹치는 후보는 만들지 않습니다.
+
+### 병합 전에 이 기기에서 fuzz
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-release-fuzz --local --dry-run
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다. 이 기기에서 fuzz 용 stack 을 직접 띄워 확인합니다.
+</TabItem>
+</Tabs>
+
+**결과물**: 현재 branch HEAD 를 대상으로 한 실행 계획만 나옵니다. `--dry-run` 을 빼면 이 기기의 Docker 에서 fuzz 하고, 기본으로는 보고만 하며 issue 는 만들지 않습니다.
+
+### 같은 조건으로 다시 확인
+
+<Tabs syncKey="tool">
+<TabItem label="Claude Code">
+```text
+/ywc-release-fuzz --ref v1.4.0 --seed 482113
+```
+</TabItem>
+<TabItem label="Codex">
+Codex 에는 이 skill 이 없습니다.
+</TabItem>
+</Tabs>
+
+**결과물**: 지난 보고의 seed 를 주면 같은 순서와 입력으로 다시 fuzz 하므로, 고친 bug 가 다시 나오는지 확인할 수 있습니다.
+
+## Options
+
+<OptionTable />
+
+## 쓰지 말아야 할 때
+
+- 검증 계약을 만들거나 감사할 때 → <SkillLink name="ywc-verification-map" />
+- issue 에 label 을 붙이거나 분류할 때 → <SkillLink name="ywc-issue-triage" />
+- issue 를 받아 구현할 때 → <SkillLink name="ywc-issue-intake" />
+- 자동 E2E test 를 설계할 때 → <SkillLink name="ywc-e2e-test-strategy" />
+
+## 관련 흐름
+
+- [18 테스트와 완료 검증](/develop-with-llm-guide/flows/testing-verification/)
+- [23 릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/)
+
+<VerifiedStamp />
