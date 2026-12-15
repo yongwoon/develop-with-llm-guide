@@ -7,22 +7,21 @@ sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
 category: infra
 tools: [claude-code, codex]
 summary: 운영 중인 인프라의 비용·drift·신뢰성 개선 후보를 찾아 적용합니다.
-outputs: [개선 후보 목록, 항목별 Terraform 변경 commit (Claude Code)]
-argsNote: Codex 에서는 option 없이 drift, 비용 조정, 안 쓰는 자원, 신뢰성 보강 중 보고 싶은 대상을 문장으로 적습니다.
+outputs: [개선 후보 목록, 항목별 Terraform 변경 commit]
 options:
   - name: --plan-file
     format: "<path>"
     default: 현재 module 디렉터리에서 plan 실행
     when: 저장해 둔 terraform plan 출력에서 후보를 찾습니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: --usage-data
     format: "<path>"
     when: 비용·사용량 보고서 file 을 주어 자원 크기 조정 후보를 찾습니다. skill 이 청구 data 를 직접 가져오지는 않습니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: "<target>"
     format: 자유 문장
     when: drift, 크기 조정, 안 쓰는 자원, 신뢰성 보강 중 대상을 적습니다.
-    tools: [codex]
+    tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -44,12 +43,12 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-infra-optimize cost-report.json 기준으로 과하게 잡힌 자원의 크기 조정
+$ywc-infra-optimize --usage-data cost-report.json
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 크기 조정과 정리 후보 목록이 나옵니다. Claude Code 는 위험이 낮은 항목의 Terraform code 를 고치고 항목마다 commit 을 남깁니다. Codex 는 변경 계획까지만 냅니다. 어느 쪽도 terraform apply 는 하지 않습니다. Claude Code 는 commit 하지 않은 변경이 있으면 `NEEDS_CONTEXT` 로 멈추고, 깨끗하면 별도 branch 를 만들어 작업합니다. 다음 apply 때 자원이 실제로 삭제되는 항목은 commit 전에 삭제할지 확인을 받습니다.
+**결과물**: 크기 조정과 정리 후보 목록이 나옵니다. 위험이 낮은 항목은 Terraform code 를 고치고 항목마다 commit 을 남깁니다. terraform apply 는 하지 않습니다. commit 하지 않은 변경이 있으면 `NEEDS_CONTEXT` 로 멈추고, 깨끗하면 별도 branch 를 만들어 작업합니다. 다음 apply 때 자원이 실제로 삭제되는 항목은 commit 전에 삭제할지 확인을 받습니다.
 
 ### apply 전에 plan 의 비용 점검
 
@@ -63,12 +62,12 @@ $ywc-infra-optimize cost-report.json 기준으로 과하게 잡힌 자원의 크
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-infra-optimize terraform-plan.txt 의 plan 결과로 과한 자원과 정리 후보 점검
+$ywc-infra-optimize --plan-file terraform-plan.txt
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: plan 에서 찾은 drift, 크기 조정, 안 쓰는 자원 후보가 나옵니다. Claude Code 는 `--plan-file` 을 주지 않으면 현재 module 디렉터리에서 plan 을 직접 실행합니다. 보안이나 신뢰성까지 함께 보려면 <SkillLink name="ywc-infra-review" /> 를 씁니다.
+**결과물**: plan 에서 찾은 drift, 크기 조정, 안 쓰는 자원 후보가 나옵니다. `--plan-file` 을 주지 않으면 현재 module 디렉터리에서 plan 을 직접 실행합니다. 보안이나 신뢰성까지 함께 보려면 <SkillLink name="ywc-infra-review" /> 를 씁니다.
 
 ## Options
 
