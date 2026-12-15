@@ -39,3 +39,11 @@
 - Run Evidence: omitted — no architecture-invariants.yaml manifest discovered this iteration
 - Rulings: 4 — 010 Layer 3 N/A (no suite command); 020 release-fuzz Codex tab reworded; 030 --evidence-not-applicable judged delegation-only (Claude Code excludedOptions); 040 --expect-keys judged user input for both tools
 - Learning candidate: none
+
+## Iteration 3 — 2026-12-15T15:37:24Z
+- Re-plan: ywc-plan --update-spec docs/ywc-plans/20261215-sync-2026-12-15.md (Iteration 13: FR-3 value-level fixes, FR-8 03-data.md:15, AC21)
+- Task preview (ywc-task-generator --tasks-dir tasks/agentic/sync-2026-12-15 --mode llm --approve-preview):
+
+| Title | What it delivers | Blocked by | Ownership | Shared Surfaces | Conflicts With | Task Verify |
+|---|---|---|---|---|---|---|
+| yw-000003-010-ui-option-values-final-gate | option format·default·tools fixes on 9 skill pages + 4 guide/flow pages, 03-data.md:15 → 89, option comparison table in PR notes, AC1–AC21 gate | yw-000002-060 | rows named in FR-3 Iteration 13 bullet, 03-data.md:15 | skill frontmatter options | none | AC21 → 0/2/1/1, fresh-check, build 98, guard |

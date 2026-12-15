@@ -1,11 +1,14 @@
 # Task Dependency Graph — sync-2026-12-15
 
-- Source spec: `docs/ywc-plans/20261215-sync-2026-12-15.md` (Iteration 12 반영)
+- Source spec: `docs/ywc-plans/20261215-sync-2026-12-15.md` (Iteration 13 반영)
 - Language: ko / Granularity: llm / Generated: 2026-12-15
 - Base branch: `content/sync-2026-12-15`
 
 ## Phase yw-000002 — done
 - Completed: `yw-000002-010-ui-release-fuzz-page`, `yw-000002-020-ui-issue-skills-codex-support`, `yw-000002-030-ui-sync-options-workflow`, `yw-000002-040-ui-sync-options-infra-tooling`, `yw-000002-050-ui-agent-roster-sync`, `yw-000002-060-ui-versions-counts-final-gate`
+
+## Phase yw-000003
+- `yw-000003-010-ui-option-values-final-gate` ← `yw-000002-060-ui-versions-counts-final-gate` (option 값 차이 수정, 03-data 합계, AC1–AC21 gate)
 
 ## Visual Dependency Graph (Optional)
 
