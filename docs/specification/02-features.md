@@ -99,7 +99,7 @@
 
 - **분류 근거**: develop-with-llm 의 skills README 7분류를 기준으로 했다. 조회하기 쉽도록 두 가지를 바꿨다. 인프라 4개를 별도 분류로 분리했고, tdd-ritual / verification-map / verify-done 을 "테스트·검증"으로 옮겼다.
 - **도구 한정 skill**
-  - Claude Code 전용: adr, issue-triage, manual-wizard, resolve-conflict
+  - Claude Code 전용: adr, manual-wizard, release-fuzz, resolve-conflict
   - Codex 전용: blast-radius
 
 ## F-INDEX: Skill 색인 (appendix)
