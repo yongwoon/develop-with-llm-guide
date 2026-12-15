@@ -15,3 +15,27 @@
 - Result: stopped at task yw-000001-010 Step 1 before any edit. The plan's baselines were measured on a stale local `main` (2026-11-11). The base branch already holds the 2026-11-16 and 2026-12-01 syncs (`ywc-issue-intake`, `ywc-pr-review-post` pages exist, codex `0.16.164-candidate.90`). fresh-check against the planned codex `0.16.217-candidate.217` snapshot: 147 diffs, 1 missing page (`ywc-release-fuzz`), 90 stale pages, `ywc-issue-intake`/`ywc-issue-triage` gain codex, agent changes as planned. AC2/AC4/AC6/AC7/AC11 numbers and FR-2 page set no longer match.
 - Ruling: source main gained 3 merges after planning (codex 0.16.218); the planned 217 baseline was kept.
 - Next: re-plan the spec against `origin/main` (ywc-plan --update-spec), then `--resume`.
+
+## Iteration 2 — 2026-12-15T15:32:22Z
+- Phase: Resume Mode / Re-plan (spec-ready, plan amended to 2026-12-15 sources) → Tasks (yw-000002-*) → Execute → Evaluate
+- Executor invocation: ywc-sequential-executor yw-000002-010..yw-000002-060 --tasks-dir tasks/agentic/sync-2026-12-15 --local-merge --base-branch "content/sync-2026-12-15" --non-interactive --resume-disposition resume --no-review --no-final-review
+- Tasks completed: 6/6
+- ywc-impl-review: FAIL (2 HIGH issues)
+  - Review evidence: a31ab7f0373905623668df7bae39db400cdfaa60..e69108a28a5991f541039adc08fd89cfe97491ab; Fan-out depth: full; Phase 1 lanes: 5 of 5 dispatched as subagents (first passes re-requested once for unread diff ranges; all re-requests Unread ranges: none); Completion Status DONE_WITH_CONCERNS
+  - HIGH: src/content/docs/skills/ywc-agentic.mdx `--delivery` format omits `aggregate-pr` (both tools) on a page re-stamped verifiedAt 2026-12-15 [introduced, P2-confirmed]
+  - HIGH: src/content/docs/skills/ywc-agentic.mdx merged `--finish` row `none|pr|merge` while Claude Code accepts `auto` (OQ-10 split needed); `--waive-evidence` note repeats the gap [introduced, P2-confirmed]
+- ywc-verify-done: NOT RUN (review verdict already Fail; floor runs on the next Evaluate)
+- Oracle criteria: NOT MET (AC19 tool-scoped prose: unmet; SC002 option notation matches SKILL.md: unmet; ywc-impl-review DONE: unmet) at e69108a28a5991f541039adc08fd89cfe97491ab
+  - AC1–AC18, AC20: met — QA lane ran the AC commands (build 98 pages, guard passed, fresh-check 차이 없음, AC greps expected values, AC20 61 rows)
+  - AC19: unmet — guides/configuration.mdx non-interactive URL-policy row and executor/setup/improve-architecture tool claims stale (review Devex/Design findings)
+  - SC002: unmet — option format/default drift on re-stamped pages (ywc-agentic, ywc-review-learnings, ywc-spec-ready, ywc-worktrees, executors, ywc-mine-review-history)
+  - ywc-impl-review DONE: unmet — DONE_WITH_CONCERNS
+- Success Oracle:
+  - Target: guide synced to develop-with-llm 2026-12-15 sources (Claude Code 1.0.1 / Codex 0.16.217-candidate.217), FR-1..FR-8
+  - Quality threshold: AC1–AC20 pass, ywc-impl-review DONE, ywc-verify-done green
+  - Evidence required: pnpm fresh-check, pnpm build (98 pages), pnpm guard, AC greps, AC20 table 61 rows, AC10 search rank 1
+  - Stop condition: NEEDS_CONTEXT, identical re-plan scope, two consecutive non-decreasing CRITICAL/HIGH counts, max 3 iterations, merge conflict
+  - Defaulted assumptions: none
+- Run Evidence: omitted — no architecture-invariants.yaml manifest discovered this iteration
+- Rulings: 4 — 010 Layer 3 N/A (no suite command); 020 release-fuzz Codex tab reworded; 030 --evidence-not-applicable judged delegation-only (Claude Code excludedOptions); 040 --expect-keys judged user input for both tools
+- Learning candidate: none
