@@ -78,7 +78,7 @@ $ywc-iac-author docs/infrastructure 설계의 compute module 을 GCP staging 환
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-infra-review terraform-plan.txt 의 plan 결과
+$ywc-infra-review --plan-file terraform-plan.txt
 ```
 </TabItem>
 </Tabs>
@@ -93,7 +93,7 @@ $ywc-infra-review terraform-plan.txt 의 plan 결과
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-infra-optimize cost-report.json 기준으로 과하게 잡힌 자원의 크기 조정
+$ywc-infra-optimize --usage-data cost-report.json
 ```
 </TabItem>
 </Tabs>

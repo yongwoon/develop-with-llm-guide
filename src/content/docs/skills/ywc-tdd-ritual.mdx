@@ -9,12 +9,8 @@ tools: [claude-code, codex]
 summary: test 를 먼저 쓰고 실패를 확인한 뒤 구현하는 방식으로 진행합니다.
 next: [ywc-verify-done]
 outputs: [test 와 구현 code]
-argsNote: Claude Code 에는 option 이 없습니다. 구현할 내용은 요청 문장으로 적습니다.
-options:
-  - name: "<behavior>"
-    format: 자유 문장
-    when: test 를 먼저 쓰며 구현할 기능, bug 수정, 동작 변경을 적습니다.
-    tools: [codex]
+argsNote: option 이 없습니다. 구현할 기능, bug 수정, 동작 변경은 요청 문장으로 적습니다.
+options: []
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
