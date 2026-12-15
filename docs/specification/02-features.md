@@ -38,14 +38,14 @@
 | 13 | 중·대형 기능 | plan → spec-ready → task-generator → confidence-gate → task-executor 또는 sequential-executor 또는 parallel-executor 또는 code-gen → impl-review → security-audit → finish-branch |
 | 14 | 목표 하나로 자율 실행 | agentic |
 | 15 | 장기·불확실한 initiative | wayfinder → mission → adr |
-| 16 | PR review 대응과 merge | handle-pr-reviews → receive-review → resolve-conflict → finish-branch, review-learnings |
+| 16 | PR review 대응과 merge | handle-pr-reviews → receive-review → resolve-conflict → finish-branch, review-learnings (pr-review-post 는 본문 link 로 안내) |
 | 17 | 디버깅과 장애 회고 | debug-rootcause → incident-postmortem |
-| 18 | 테스트와 완료 검증 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done |
+| 18 | 테스트와 완료 검증 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, release-fuzz, verify-done |
 | 19 | 디자인·제품 점검 | ui-ux-review → design-renew, product-review |
 | 20 | 인프라·클라우드 | infra-design → iac-author → infra-review → infra-optimize |
 | 21 | 인증 구현 | auth-implement |
 | 22 | 코드 구조 개선 | blast-radius (Codex) → improve-architecture → refactor-clean → architecture-invariants |
-| 23 | 릴리스와 저장소 운영 | release-pr-list → changelog-release-notes, merge-dependabot, issue-triage |
+| 23 | 릴리스와 저장소 운영 | release-pr-list → changelog-release-notes, merge-dependabot, release-fuzz, issue-triage, issue-intake |
 | 24 | 로컬 환경과 병렬 작업 | docker-compose → worktrees → docker-isolate → parallel-executor, team-assemble |
 | 25 | 세션 운영과 skill 관리 | setup, handoff, retro, manual-wizard, skill-author, review-learnings, mine-review-history |
 
@@ -84,14 +84,14 @@
   - 기본값이나 주의 사항이 없는 칸은 `—` 로 표시한다.
   - option 표는 고정 anchor(`#options`)를 가진다.
 - 사용 가능 도구(Claude Code / Codex / 둘 다)를 skill 카드에 표시한다. 한쪽에만 있는 skill 은 다른 도구 tab 에 "이 도구에는 없음"과 대안을 적는다.
-- 분류와 소속 skill 은 다음과 같다 (합계 63).
+- 분류와 소속 skill 은 다음과 같다 (합계 66).
 
 | 분류 | 수 | skill (`ywc-` 생략) |
 |---|---|---|
 | 기획·사양 | 11 | brainstorm, tech-research, plan, spec-writer, spec-validate, spec-ready, task-generator, confidence-gate, adr, mission, wayfinder |
-| 구현·실행 | 11 | code-gen, sequential-executor, parallel-executor, task-executor, agentic, worktrees, docker-isolate, docker-compose, auth-implement, manual-wizard, team-assemble |
-| 리뷰·품질 | 14 | impl-review, review-learnings, mine-review-history, security-audit, ui-ux-review, design-renew, product-review, receive-review, debug-rootcause, refactor-clean, agent-legibility-audit, architecture-invariants, improve-architecture, blast-radius |
-| 테스트·검증 | 5 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done |
+| 구현·실행 | 12 | code-gen, sequential-executor, parallel-executor, task-executor, agentic, worktrees, docker-isolate, docker-compose, auth-implement, manual-wizard, team-assemble, issue-intake |
+| 리뷰·품질 | 15 | impl-review, review-learnings, mine-review-history, security-audit, ui-ux-review, design-renew, product-review, receive-review, debug-rootcause, refactor-clean, agent-legibility-audit, architecture-invariants, improve-architecture, blast-radius, pr-review-post |
+| 테스트·검증 | 6 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done, release-fuzz |
 | Git·PR·릴리스 | 9 | commit, create-pr, handle-pr-reviews, finish-branch, release-pr-list, changelog-release-notes, merge-dependabot, resolve-conflict, issue-triage |
 | 인프라 | 4 | infra-design, iac-author, infra-review, infra-optimize |
 | 문서·프로젝트 | 5 | project-scaffold, project-docs, ubiquitous-language, onboard-repo, incident-postmortem |
