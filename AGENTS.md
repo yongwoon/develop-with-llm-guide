@@ -8,7 +8,7 @@ This file is the single source of agent instructions for this repository. Codex 
 
 A Korean-only static guidebook site for the `ywc-*` skills and agents maintained in the private `develop-with-llm` repository. It explains skill usage, situational flows, and examples so the owner can look them up on the web. It is deployed to GitHub Pages at `https://yongwoon.github.io/develop-with-llm-guide/`.
 
-It is **not** the ywc-agent-toolkit landing page (`ywc-agent-toolkit-lp`). The skill sets differ (63 vs 49, with renames), and the visual design must differ.
+It is **not** the ywc-agent-toolkit landing page (`ywc-agent-toolkit-lp`). The skill sets differ (66 vs 49, with renames), and the visual design must differ.
 
 ## Project Status
 
