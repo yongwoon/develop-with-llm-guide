@@ -1,6 +1,7 @@
 # Task Dependency Graph
 
 **Next PHASE (yk): `000006`** — authoritative starting point for the next `yk`-initials `ywc-task-generator` batch. Read this line first; do not re-derive by scanning when it is present. After allocating a new batch, update this line to `highest allocated PHASE + 1`.
+**Next PHASE (yw): `000002`** — authoritative starting point for the next `yw`-initials `ywc-task-generator` batch. Read this line first; do not re-derive by scanning when it is present. After allocating a new batch, update this line to `highest allocated PHASE + 1`.
 
 - Source spec: `docs/specification/` (README, 01–07), `docs/mission.md`, `docs/tech-stack.md`, `docs/design/design-system.md`
 - Language: ko / Granularity: llm / Generated: 2026-10-28
