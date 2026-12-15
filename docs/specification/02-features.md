@@ -130,9 +130,9 @@
 
 | 구분 | agent (`ywc-` 생략) |
 |---|---|
-| 두 도구 공통 (8) | architect, go-reviewer, performance-engineer, python-reviewer, refactor-cleaner, root-cause-analyst, security-engineer, typescript-reviewer |
-| Claude Code 전용 (5) | backend-coder, frontend-coder, qa-engineer, infra-engineer, infra-reviewer |
-| Codex 전용 (3) | cloud-engineer, complexity-cleaner, test-hardener |
+| 두 도구 공통 (10) | architect, go-reviewer, infra-engineer, infra-reviewer, performance-engineer, python-reviewer, refactor-cleaner, root-cause-analyst, security-engineer, typescript-reviewer |
+| Claude Code 전용 (3) | backend-coder, frontend-coder, qa-engineer |
+| Codex 전용 (2) | complexity-cleaner, test-hardener |
 
 ## F-START: 시작하기
 
