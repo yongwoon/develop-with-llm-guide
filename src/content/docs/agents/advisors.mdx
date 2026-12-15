@@ -25,12 +25,6 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 | `ywc-typescript-reviewer` | Claude Code, Codex | read-only | TypeScript·JavaScript code 를 type, 비동기, framework 관점에서 리뷰합니다 | <SkillLink name="ywc-impl-review" /> |
 | `ywc-python-reviewer` | Claude Code, Codex | read-only | Python code 를 type, asyncio, framework 관점에서 리뷰합니다 | <SkillLink name="ywc-impl-review" /> |
 | `ywc-go-reviewer` | Claude Code, Codex | read-only | Go code 를 goroutine, interface, error 처리 관점에서 리뷰합니다 | <SkillLink name="ywc-impl-review" /> |
-| `ywc-infra-reviewer` | Claude Code | read-only | Terraform plan 과 IaC 의 권한·노출·비용·신뢰성 문제를 리뷰합니다 | <SkillLink name="ywc-infra-review" /> |
-| `ywc-cloud-engineer` | Codex | read-only | Terraform 변경의 실현 가능성과 신뢰성을 자문합니다 | <SkillLink name="ywc-infra-design" />, <SkillLink name="ywc-iac-author" />, <SkillLink name="ywc-infra-review" />, <SkillLink name="ywc-infra-optimize" /> |
-
-## 도구에 없는 agent
-
-- Codex 에는 `ywc-infra-reviewer` 가 없습니다. Codex 의 인프라 skill 은 `ywc-cloud-engineer` 를 씁니다.
-- Claude Code 에는 `ywc-cloud-engineer` 가 없습니다.
+| `ywc-infra-reviewer` | Claude Code, Codex | read-only | Terraform plan 과 IaC 의 권한·노출·비용·신뢰성 문제를 리뷰합니다 | <SkillLink name="ywc-infra-review" /> |
 
 <VerifiedStamp />
