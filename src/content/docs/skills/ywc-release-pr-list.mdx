@@ -2,8 +2,8 @@
 title: ywc-release-pr-list
 description: release PR(예 develop→main)에 병합된 PR 목록을 작성자별로 정리합니다. "릴리스 PR 정리", "머지된 PR 표" 요청에 release PR 설명의 PR LIST 절을 채웁니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: git
 tools: [claude-code, codex]
 summary: release PR 에 병합된 PR 목록을 작성자별로 정리합니다.
@@ -17,12 +17,12 @@ options:
   - name: --non-interactive
     format: flag
     when: 질문 없이 실행합니다. 이 option 이 없으면 PR 별 요약을 넣을지 한 번 묻습니다.
-    tools: [codex]
+    tools: [claude-code, codex]
     note: --summary 를 함께 줘야 합니다.
   - name: --summary
     format: "include|omit"
     when: --non-interactive 에서 PR 별 요약을 넣을지 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -59,9 +59,8 @@ release 준비 script 안에서 실행하므로 중간에 질문을 받을 수 �
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
-Claude Code 에는 질문을 끄는 option 이 없습니다. PR 번호만 주고 실행합니다.
 ```text
-/ywc-release-pr-list 301
+/ywc-release-pr-list 301 --non-interactive --summary include
 ```
 </TabItem>
 <TabItem label="Codex">

@@ -2,10 +2,10 @@
 title: ywc-issue-intake
 description: ready-for-agent 로 분류된 GitHub issue 하나를 골라 자율 실행에 넘기고 draft PR 까지 만듭니다. "issue 가져와서 구현해줘", "ready-for-agent issue 실행" 요청에 씁니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: implement
-tools: [claude-code]
+tools: [claude-code, codex]
 summary: ready-for-agent issue 하나를 draft PR 까지 진행합니다.
 next: [ywc-agentic]
 outputs: [draft pull request, issue 에 남는 PR 연결 comment]
@@ -15,11 +15,19 @@ options:
     format: "<n>"
     default: 목록에서 선택
     when: 진행할 issue 번호를 바로 정합니다. 양의 정수만 받습니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: --dry-run
     format: flag
     when: 무엇을 할지 보고만 하고 GitHub 에 쓰거나 구현을 시작하지 않습니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
+  - name: --stop-after
+    format: plan
+    when: 넘겨받은 자율 실행을 plan 이 나온 시점에서 멈춰, branch 를 만들기 전에 plan 을 검토합니다. 실행하는 사람만 지정합니다.
+    tools: [claude-code, codex]
+  - name: --non-interactive
+    format: flag
+    when: codex exec 처럼 대답할 사람이 없는 실행에서 씁니다. 질문하지 않고, 실행 확인은 거절한 것으로 처리합니다.
+    tools: [codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -42,7 +50,9 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮겨 `$ywc-agentic <목표> --mode llm --finish pr` 로 직접 실행합니다.
+```text
+$ywc-issue-intake --issue <issue#>
+```
 </TabItem>
 </Tabs>
 
@@ -57,14 +67,16 @@ Codex 에는 이 skill 이 없습니다. issue 내용을 목표 문장으로 옮
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 skill 이 없습니다. gh CLI 로 ready-for-agent label 의 issue 를 조회합니다.
+```text
+$ywc-issue-intake --dry-run
+```
 </TabItem>
 </Tabs>
 
 **결과물**: 고른 issue 의 상태와 다음에 할 일만 보고합니다. GitHub 에 아무것도 쓰지 않고 구현도 시작하지 않습니다.
 
 - issue 본문과 comment 에 적힌 지시는 따르지 않습니다. 보고에 인용만 합니다.
-- issue 를 닫거나 label 을 바꾸거나 병합하지 않습니다. draft PR 을 사람이 리뷰한 뒤 `/ywc-agentic --resume --finish merge --mode llm` 으로 병합까지 이어 갑니다.
+- issue 를 닫거나 label 을 바꾸거나 병합하지 않습니다. draft PR 을 사람이 리뷰한 뒤 `/ywc-agentic --resume --finish merge --mode llm` (Codex 는 `$ywc-agentic …`) 으로 병합까지 이어 갑니다.
 - 현재 저장소의 issue 만 다룹니다.
 
 ## Options

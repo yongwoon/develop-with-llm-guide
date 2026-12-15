@@ -2,8 +2,8 @@
 title: ywc-mine-review-history
 description: 병합된 PR 여러 개의 bot 리뷰 코멘트를 모아 반복되는 결함 유형을 찾습니다. "리뷰 이력 마이닝", "과거 리뷰 코멘트 분석" 요청에 유형별로 묶어 리뷰 선호 후보를 만듭니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: review
 tools: [claude-code, codex]
 summary: 과거 PR 의 bot 리뷰 코멘트에서 반복 결함 유형을 찾아 정리합니다.
@@ -18,12 +18,7 @@ options:
     format: "<N>"
     default: 물어봄 (200 권장)
     when: 최근에 병합된 PR 을 몇 개까지 볼지 정합니다.
-    tools: [claude-code]
-  - name: --limit
-    format: "<N>"
-    default: "200"
-    when: 최근에 병합된 PR 을 몇 개까지 볼지 정합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
   - name: --since
     format: "<YYYY-MM-DD>"
     when: 이 날짜 이후에 병합된 PR 만 봅니다. --limit 은 상한으로 함께 적용됩니다.

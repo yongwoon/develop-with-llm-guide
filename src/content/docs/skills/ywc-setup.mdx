@@ -2,8 +2,8 @@
 title: ywc-setup
 description: ywc skill 들이 매번 묻는 기본값(언어, 이니셜, task 크기, base branch)을 설정 file 에 저장합니다. "기본 설정 저장" 요청에 project 단위나 사용자 단위로 저장합니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: meta
 tools: [claude-code, codex]
 summary: ywc skill 이 매번 묻는 기본값을 설정 file 에 저장합니다.
@@ -15,28 +15,28 @@ options:
     default: 물어봄
     when: 저장 위치를 정합니다. project 는 저장소 안 설정 file 로 공동 작업자와 공유하고, user 는 내 home 의 설정으로 모든 project 에 적용합니다.
     tools: [claude-code, codex]
-    note: Codex 에서는 --scope 외에 저장할 값을 하나 이상 줍니다.
+    note: --scope 만 주면 이번에 설정할 항목을 먼저 고르게 합니다.
   - name: --lang
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: 모든 skill 의 기본 언어를 정합니다.
     tools: [claude-code, codex]
   - name: --lang-doc
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: 문서를 만드는 skill 의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --lang-task
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: ywc-task-generator 가 쓰는 task 문서의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --lang-pr
-    format: "ko|ja|en|zh|es"
+    format: "ko|ja|en"
     when: PR 제목과 설명의 언어만 따로 정합니다.
     tools: [claude-code, codex]
   - name: --initials
     format: "[a-z0-9]{2,4}"
     when: 여러 사람이 task 를 만들 때 번호가 겹치지 않게 붙일 이니셜을 정합니다.
     tools: [claude-code, codex]
-    note: 사람마다 다른 값이라 --scope 와 관계없이 항상 사용자 단위에 저장합니다. Codex 에서는 --scope project 와 함께 주면 거부합니다.
+    note: 사람마다 다른 값이라 --scope 와 관계없이 항상 사용자 단위에 저장합니다.
   - name: --granularity
     format: "human|llm"
     when: ywc-task-generator 의 기본 task 크기를 정합니다.

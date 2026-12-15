@@ -2,18 +2,18 @@
 title: ywc-agentic
 description: 목표 문장 하나로 계획부터 구현까지 자율로 진행합니다. "자율 실행", "goal to code" 요청에 다른 ywc skill 을 차례로 써서 결과를 냅니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: implement
 tools: [claude-code, codex]
 summary: 목표 문장 하나로 계획부터 구현·평가까지 자율로 진행합니다.
-outputs: [docs/ywc-plans/, tasks/, tasks/agentic-log.md]
+outputs: [docs/ywc-plans/, tasks/agentic/<slug>/, tasks/agentic/<slug>/agentic-log.md]
 options:
   - name: "<goal>"
     format: 자유 문장
     when: 이루려는 목표를 문장으로 적습니다.
     tools: [claude-code, codex]
-    note: Claude Code 는 --spec 을 주면 생략할 수 있습니다.
+    note: --spec 을 주면 생략할 수 있습니다.
   - name: --goal
     format: '"<text>"'
     when: 목표를 option 으로 줄 때 씁니다. <goal> 과 둘 다 있으면 <goal> 을 씁니다.
@@ -34,14 +34,18 @@ options:
     tools: [claude-code, codex]
   - name: --tasks-dir
     format: "<path>"
-    default: tasks/
-    when: task 와 진행 기록을 둘 디렉터리를 바꿉니다.
+    default: tasks/agentic/<slug>/
+    when: task 와 진행 기록을 둘 디렉터리를 바꿉니다. 기본값은 목표마다 따로 만드는 디렉터리라, tasks/ 에 있는 다른 작업의 task 와 섞이지 않습니다.
     tools: [claude-code, codex]
   - name: --resume
     format: flag
-    when: 계획 단계를 건너뛰고 이미 있는 tasks/ 에서 이어 갑니다. 이어 가기는 이 flag 를 줄 때만 합니다.
+    when: 계획 단계를 건너뛰고 이미 있는 task 디렉터리에서 이어 갑니다. 이어 가기는 이 flag 를 줄 때만 합니다.
     tools: [claude-code, codex]
     note: 남은 task 가 있어도 자동으로 이어 가지 않습니다. --resume 없이 실행하면 남은 task 목록을 보여 주고 멈춥니다. --spec 과 함께 쓸 수 없습니다.
+  - name: --stop-after
+    format: plan
+    when: plan 이 확정된 시점에 멈춰 branch 를 만들기 전에 사람이 plan 을 검토하게 합니다. 이어서 진행하려면 --resume 을 씁니다.
+    tools: [claude-code, codex]
   - name: --mode
     format: "human|llm"
     when: task 크기를 정해 ywc-task-generator 에 넘깁니다. human 은 사람이 할 단위, llm 은 LLM 이 한 번에 처리할 단위입니다.
@@ -57,15 +61,21 @@ options:
     when: base branch 를 새로 만들 때 갈라질 지점을 정합니다.
     tools: [claude-code, codex]
   - name: --delivery
-    format: "local-merge|per-task-pr"
+    format: "local-merge|per-task-pr|aggregate-pr"
     default: local-merge
-    when: task 하나하나를 base branch 에 넣는 방식을 고릅니다.
+    when: task 하나하나를 base branch 에 넣는 방식을 고릅니다. aggregate-pr 은 run 전체를 한 group PR 로 모아 draft 로 남깁니다.
     tools: [claude-code, codex]
+  - name: --finish
+    format: "none|pr|merge|auto"
+    default: pr
+    when: 끝난 base branch 를 trunk 로 보내는 방식을 고릅니다. merge 는 직접 고를 때만 병합합니다. auto 는 마무리 시점에 pr 과 merge 중 하나로 정합니다.
+    tools: [claude-code]
+    note: auto 는 --delivery per-task-pr 이나 aggregate-pr 을 직접 줬을 때는 쓸 수 없습니다.
   - name: --finish
     format: "none|pr|merge"
     default: pr
     when: 끝난 base branch 를 trunk 로 보내는 방식을 고릅니다. merge 는 직접 고를 때만 병합합니다.
-    tools: [claude-code, codex]
+    tools: [codex]
   - name: --pr-lang
     format: "<lang>"
     default: auto
@@ -74,8 +84,8 @@ options:
   - name: --waive-evidence
     format: '"<reason>"'
     when: 마무리 전 검증 기록 확인에서 멈춘 run 을, 이유를 남기고 그대로 PR 이나 병합까지 진행합니다.
-    tools: [claude-code]
-    note: --resume 과 --finish pr 또는 --finish merge 를 함께 줄 때만 받습니다. 이유는 괄호 없이 한 줄, 200자 이내로 적고 진행 기록에 남습니다. 확인이 통과하면 쓰이지 않습니다.
+    tools: [claude-code, codex]
+    note: --resume 과 --finish pr 또는 --finish merge 를 함께 줄 때만 받습니다(Claude Code 는 --finish auto 도 됩니다). 이유는 괄호 없이 한 줄, 200자 이내로 적고 진행 기록에 남습니다. 확인이 통과하면 쓰이지 않습니다.
   - name: --dry-run
     format: flag
     when: 실행할 단계 순서만 보여 주고 아무것도 바꾸지 않습니다.
@@ -84,30 +94,6 @@ options:
     format: flag
     when: 단계 제목과 최종 보고만 짧게 받습니다.
     tools: [claude-code, codex]
-  - name: --non-interactive
-    format: flag
-    when: 질문 없이 실행합니다. 필요한 값이 빠지면 실행하지 않고 그 상태를 돌려줍니다.
-    tools: [codex]
-  - name: --suggestions
-    format: "apply|defer"
-    when: --non-interactive 에서 spec 다듬기 뒤 남은 개선 제안의 처리 방식을 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --resume-disposition
-    format: "resume|stop"
-    when: --non-interactive 에서 이전 실행 기록을 이어 갈지(resume) 멈출지(stop) 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --lang
-    format: "<code>"
-    when: --non-interactive 에서 task 문서 언어를 정합니다. 언어 설정값이 없을 때 필요합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께만 씁니다.
-  - name: --pr-list-summary
-    format: "include|omit"
-    when: --non-interactive 의 per-task-pr 전달에서 마지막 PR 에 병합된 PR 목록을 넣을지 정합니다.
-    tools: [codex]
-    note: --non-interactive 와 함께 씁니다.
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -136,11 +122,11 @@ $ywc-agentic skill 색인에 분류 filter 를 추가한다 --mode llm --finish 
 </TabItem>
 </Tabs>
 
-**결과물**: 계획 문서와 task 가 생기고 구현이 진행됩니다. 진행 기록은 `tasks/agentic-log.md` 에 남습니다. 끝나면 base branch 를 trunk 로 보내는 PR 이 하나 생깁니다.
+**결과물**: 계획 문서와 task 가 생기고 구현이 진행됩니다. 진행 기록은 `tasks/agentic/<slug>/agentic-log.md` 에 남습니다. 끝나면 base branch 를 trunk 로 보내는 PR 이 하나 생깁니다.
 
 ### 멈춘 run 이어 가기 (--resume)
 
-앞선 실행이 중간에 멈춰 tasks/ 에 남은 task 가 있습니다. 같은 목표의 task 이므로 계획을 다시 세우지 않고 이어 갑니다.
+앞선 실행이 중간에 멈춰 task 디렉터리에 남은 task 가 있습니다. 같은 목표의 task 이므로 계획을 다시 세우지 않고 이어 갑니다.
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
@@ -159,7 +145,7 @@ $ywc-agentic --resume --finish pr
 
 ### 검증 기록 없이 마무리 (--waive-evidence)
 
-Claude Code 에서는 PR 이나 병합 전에, 바뀐 영역에 통과한 검증 기록이 있는지 확인합니다. 기록이 없어 멈췄지만 이번에는 이유를 남기고 진행하기로 했습니다.
+PR 이나 병합 전에, 바뀐 영역에 통과한 검증 기록이 있는지 확인합니다. 기록이 없어 멈췄지만 이번에는 이유를 남기고 진행하기로 했습니다.
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
@@ -168,11 +154,13 @@ Claude Code 에서는 PR 이나 병합 전에, 바뀐 영역에 통과한 검증
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 에는 이 option 이 없습니다.
+```text
+$ywc-agentic --resume --finish pr --waive-evidence "문서만 바뀌어 검증 대상이 없음"
+```
 </TabItem>
 </Tabs>
 
-**결과물**: 확인을 건너뛰고 PR 을 만들며, 건너뛴 이유가 `tasks/agentic-log.md` 에 남습니다. 가능하면 먼저 <SkillLink name="ywc-verification-map" /> 로 검증을 실행해 기록을 남기는 편이 좋습니다.
+**결과물**: 확인을 건너뛰고 PR 을 만들며, 건너뛴 이유가 `tasks/agentic/<slug>/agentic-log.md` 에 남습니다. 가능하면 먼저 <SkillLink name="ywc-verification-map" /> 로 검증을 실행해 기록을 남기는 편이 좋습니다.
 
 ## Options
 

@@ -2,8 +2,8 @@
 title: ywc-retro
 description: coding session 을 돌아보고 agent 작업 환경의 개선안을 순위대로 냅니다. "세션 회고", "retro" 요청에 지침 file, 도구, 자동 점검 같은 작업 환경에서 고칠 점을 찾습니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: meta
 tools: [claude-code, codex]
 summary: coding session 을 회고해 agent 작업 환경의 개선안을 냅니다.
@@ -14,12 +14,7 @@ options:
     format: 자유 문장
     default: 현재 session
     when: 회고할 session 을 정합니다. 지난 session 은 이 기기의 session 기록에서 찾습니다.
-    tools: [claude-code]
-  - name: "<session artifact>"
-    format: 붙여 넣거나 첨부한 내용
-    default: 현재 대화
-    when: 현재 대화와 함께 볼 session 기록을 붙여 넣습니다. 경로만 적으면 읽지 않습니다.
-    tools: [codex]
+    tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -61,14 +56,13 @@ $ywc-retro
 ```
 </TabItem>
 <TabItem label="Codex">
-Codex 는 경로만으로는 지난 session 을 읽지 않습니다. 돌아볼 대화 기록을 붙여 넣고 실행합니다.
 ```text
-$ywc-retro
+$ywc-retro 어제 auth 구현 session
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 지정한 session 에서 잘된 점과 반복된 실수, 다음에 바꿀 점이 나옵니다. Claude Code 는 이 기기에 남은 session 기록에서 찾아 읽습니다.
+**결과물**: 지정한 session 에서 잘된 점과 반복된 실수, 다음에 바꿀 점이 나옵니다. 지난 session 은 이 기기에 남은 session 기록에서 찾아 읽습니다.
 
 ## Options
 

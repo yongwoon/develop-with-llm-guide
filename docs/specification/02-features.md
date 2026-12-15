@@ -9,7 +9,7 @@
 **Acceptance criteria**
 
 - sidebar 는 4개 group 으로 구성한다: 시작하기 / 상황별 흐름 / Skill reference / Agents.
-- Skill reference 의 첫 항목은 Skill 색인(F-INDEX)이다. 그 아래에 skill 63개를 이름순 평면 목록으로 둔다 (`skills/` autogenerate). 분류 하위 group 은 만들지 않는다. 8개 분류(F-SKILL)는 색인의 분류 열·필터와 SkillCard 의 분류 tag 로 제공한다 (OQ-09 결정).
+- Skill reference 의 첫 항목은 Skill 색인(F-INDEX)이다. 그 아래에 skill 66개를 이름순 평면 목록으로 둔다 (`skills/` autogenerate). 분류 하위 group 은 만들지 않는다. 8개 분류(F-SKILL)는 색인의 분류 열·필터와 SkillCard 의 분류 tag 로 제공한다 (OQ-09 결정).
 - 본문에서 skill 이름은 항상 link 로 쓴다. 누르면 해당 skill page 의 option 표로 이동한다 (SC005). 흐름 페이지, 다른 skill page, agent page 모두 같은 규칙을 따른다.
 - 홈에는 상황별 흐름 16개로 가는 진입 목록을 둔다. 홈에서 흐름 페이지까지 1 클릭이다.
 - 흐름 페이지의 각 단계는 해당 skill page 로 연결된다. 따라서 홈 → 흐름 → skill 은 2 클릭이다.
@@ -27,7 +27,7 @@
   - 연결선 흐름: 선택 단계는 점선으로 표시한다
   - 실행 예시: Claude Code / Codex tab
   - 건너뛸 수 있는 조건
-- 63개 skill 은 모두 1개 이상의 흐름에 등장한다. 흐름에서 skill page 로 가는 경로가 없는 skill 을 남기지 않기 위해서다.
+- 66개 skill 은 모두 1개 이상의 흐름에 등장한다. 흐름에서 skill page 로 가는 경로가 없는 skill 을 남기지 않기 위해서다.
 - 한쪽 도구에서 쓸 수 없는 skill 이 흐름에 들어 있으면, 그 단계에 사용 가능 도구를 표시하고 대체 방법을 안내한다.
 
 | No. | 흐름 | 핵심 skill (순서대로) |
@@ -38,14 +38,14 @@
 | 13 | 중·대형 기능 | plan → spec-ready → task-generator → confidence-gate → task-executor 또는 sequential-executor 또는 parallel-executor 또는 code-gen → impl-review → security-audit → finish-branch |
 | 14 | 목표 하나로 자율 실행 | agentic |
 | 15 | 장기·불확실한 initiative | wayfinder → mission → adr |
-| 16 | PR review 대응과 merge | handle-pr-reviews → receive-review → resolve-conflict → finish-branch, review-learnings |
+| 16 | PR review 대응과 merge | handle-pr-reviews → receive-review → resolve-conflict → finish-branch, review-learnings (pr-review-post 는 본문 link 로 안내) |
 | 17 | 디버깅과 장애 회고 | debug-rootcause → incident-postmortem |
-| 18 | 테스트와 완료 검증 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done |
+| 18 | 테스트와 완료 검증 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, release-fuzz, verify-done |
 | 19 | 디자인·제품 점검 | ui-ux-review → design-renew, product-review |
 | 20 | 인프라·클라우드 | infra-design → iac-author → infra-review → infra-optimize |
 | 21 | 인증 구현 | auth-implement |
 | 22 | 코드 구조 개선 | blast-radius (Codex) → improve-architecture → refactor-clean → architecture-invariants |
-| 23 | 릴리스와 저장소 운영 | release-pr-list → changelog-release-notes, merge-dependabot, issue-triage |
+| 23 | 릴리스와 저장소 운영 | release-pr-list → changelog-release-notes, merge-dependabot, release-fuzz, issue-triage, issue-intake |
 | 24 | 로컬 환경과 병렬 작업 | docker-compose → worktrees → docker-isolate → parallel-executor, team-assemble |
 | 25 | 세션 운영과 skill 관리 | setup, handoff, retro, manual-wizard, skill-author, review-learnings, mine-review-history |
 
@@ -72,7 +72,7 @@
 
 **Acceptance criteria**
 
-- skill 1개당 1 page, 총 63 page 다. 대상은 Claude Code 와 Codex skill 의 합집합이며 `ywc-shared-scripts` 는 제외한다.
+- skill 1개당 1 page, 총 66 page 다. 대상은 Claude Code 와 Codex skill 의 합집합이며 `ywc-shared-scripts` 는 제외한다.
 - 모든 skill page 는 03-data 의 Skill page content model 을 따른다.
 - **내용 범위 (CN004)**: "어떤 case 에, 어떤 option 으로, 무엇이 나오는가"만 쓴다. skill 내부의 단계 절차, 판정 규칙, subagent dispatch 방식, 내부 file 구조는 쓰지 않는다.
 - **사용 case**: case 하나는 "상황 → 호출 명령(option 포함) → 결과물"의 3요소로 쓴다. page 당 1개 이상이다.
@@ -84,14 +84,14 @@
   - 기본값이나 주의 사항이 없는 칸은 `—` 로 표시한다.
   - option 표는 고정 anchor(`#options`)를 가진다.
 - 사용 가능 도구(Claude Code / Codex / 둘 다)를 skill 카드에 표시한다. 한쪽에만 있는 skill 은 다른 도구 tab 에 "이 도구에는 없음"과 대안을 적는다.
-- 분류와 소속 skill 은 다음과 같다 (합계 63).
+- 분류와 소속 skill 은 다음과 같다 (합계 66).
 
 | 분류 | 수 | skill (`ywc-` 생략) |
 |---|---|---|
 | 기획·사양 | 11 | brainstorm, tech-research, plan, spec-writer, spec-validate, spec-ready, task-generator, confidence-gate, adr, mission, wayfinder |
-| 구현·실행 | 11 | code-gen, sequential-executor, parallel-executor, task-executor, agentic, worktrees, docker-isolate, docker-compose, auth-implement, manual-wizard, team-assemble |
-| 리뷰·품질 | 14 | impl-review, review-learnings, mine-review-history, security-audit, ui-ux-review, design-renew, product-review, receive-review, debug-rootcause, refactor-clean, agent-legibility-audit, architecture-invariants, improve-architecture, blast-radius |
-| 테스트·검증 | 5 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done |
+| 구현·실행 | 12 | code-gen, sequential-executor, parallel-executor, task-executor, agentic, worktrees, docker-isolate, docker-compose, auth-implement, manual-wizard, team-assemble, issue-intake |
+| 리뷰·품질 | 15 | impl-review, review-learnings, mine-review-history, security-audit, ui-ux-review, design-renew, product-review, receive-review, debug-rootcause, refactor-clean, agent-legibility-audit, architecture-invariants, improve-architecture, blast-radius, pr-review-post |
+| 테스트·검증 | 6 | tdd-ritual, gen-testcase, e2e-test-strategy, verification-map, verify-done, release-fuzz |
 | Git·PR·릴리스 | 9 | commit, create-pr, handle-pr-reviews, finish-branch, release-pr-list, changelog-release-notes, merge-dependabot, resolve-conflict, issue-triage |
 | 인프라 | 4 | infra-design, iac-author, infra-review, infra-optimize |
 | 문서·프로젝트 | 5 | project-scaffold, project-docs, ubiquitous-language, onboard-repo, incident-postmortem |
@@ -99,7 +99,7 @@
 
 - **분류 근거**: develop-with-llm 의 skills README 7분류를 기준으로 했다. 조회하기 쉽도록 두 가지를 바꿨다. 인프라 4개를 별도 분류로 분리했고, tdd-ritual / verification-map / verify-done 을 "테스트·검증"으로 옮겼다.
 - **도구 한정 skill**
-  - Claude Code 전용: adr, issue-triage, manual-wizard, resolve-conflict
+  - Claude Code 전용: adr, manual-wizard, release-fuzz, resolve-conflict
   - Codex 전용: blast-radius
 
 ## F-INDEX: Skill 색인 (appendix)
@@ -108,7 +108,7 @@
 
 **Acceptance criteria**
 
-- 63개 skill 을 이름순으로 나열한 1 page 다. sidebar 의 Skill reference 첫 항목에 둔다.
+- 66개 skill 을 이름순으로 나열한 1 page 다. sidebar 의 Skill reference 첫 항목에 둔다.
 - 각 행은 다음 열로 구성한다: skill 이름, 분류, 사용 가능 도구, 한 줄 용도, option 수.
 - 분류로 목록을 좁히는 필터를 둔다. sidebar 에 분류 group 이 없으므로 분류별 탐색은 이 필터가 담당한다 (OQ-09 결정).
 - 375px 에서는 표 대신 카드 목록으로 표시한다.
@@ -125,14 +125,14 @@
   - 개요: 도구별 agent 구성 차이, model 고정 정책 같은 설치 차이
   - 작업 agent: write-enabled
   - 자문·리뷰 agent: read-only
-- 16개 agent 를 모두 표로 싣는다. 각 행에는 사용 가능 도구, 역할, 주로 dispatch 하는 skill 을 적는다.
+- 15개 agent 를 모두 표로 싣는다. 각 행에는 사용 가능 도구, 역할, 주로 dispatch 하는 skill 을 적는다.
 - **CN004 경계**: "어느 skill 이 어느 agent 를 쓰는가"라는 관계는 쓴다. dispatch 방식, 순서, 조건은 쓰지 않는다 (OQ-12 결정).
 
 | 구분 | agent (`ywc-` 생략) |
 |---|---|
-| 두 도구 공통 (8) | architect, go-reviewer, performance-engineer, python-reviewer, refactor-cleaner, root-cause-analyst, security-engineer, typescript-reviewer |
-| Claude Code 전용 (5) | backend-coder, frontend-coder, qa-engineer, infra-engineer, infra-reviewer |
-| Codex 전용 (3) | cloud-engineer, complexity-cleaner, test-hardener |
+| 두 도구 공통 (10) | architect, go-reviewer, infra-engineer, infra-reviewer, performance-engineer, python-reviewer, refactor-cleaner, root-cause-analyst, security-engineer, typescript-reviewer |
+| Claude Code 전용 (3) | backend-coder, frontend-coder, qa-engineer |
+| Codex 전용 (2) | complexity-cleaner, test-hardener |
 
 ## F-START: 시작하기
 

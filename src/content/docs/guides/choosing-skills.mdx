@@ -2,8 +2,8 @@
 title: 헷갈리기 쉬운 skill
 description: 비슷해 보이는 ywc skill 을 묶어 비교합니다. 언제 쓰는지, 무엇이 남는지, 대신 쓸 skill 을 표로 보고 바로 고릅니다.
 kind: guide
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 sidebar:
   order: 2
   label: 헷갈리기 쉬운 skill
@@ -57,8 +57,8 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-sequential-executor" /> | `tasks/` 의 task 를 순서대로 병합까지 진행할 때 | task 별 commit·병합, `tasks/completed/<task>/` | 독립 task 가 많으면 <SkillLink name="ywc-parallel-executor" /> |
 | <SkillLink name="ywc-parallel-executor" /> | 서로 독립인 task 를 git worktree 로 동시에 돌릴 때. 의존 그래프가 있어야 합니다 | task 별 commit·병합, `tasks/completed/<task>/` | 차례로 이어지는 task 면 <SkillLink name="ywc-sequential-executor" /> |
 | <SkillLink name="ywc-task-executor" /> | 순차·병렬을 직접 정하지 않고 맡길 때 | 고른 방식과 해당 executor 의 결과 | 방식을 정했으면 위 두 skill 을 직접 |
-| <SkillLink name="ywc-agentic" /> | 목표 문장 하나로 계획부터 구현·평가까지 맡길 때 | 계획, `tasks/`, `tasks/agentic-log.md` | 단계마다 확인하려면 <SkillLink name="ywc-plan" /> 부터 하나씩 |
-| <SkillLink name="ywc-issue-intake" /> (Claude Code 전용) | ready-for-agent 로 분류한 GitHub issue 를 agent 에게 맡길 때 | draft PR, issue 의 PR 연결 comment | issue 없이 목표 문장뿐이면 <SkillLink name="ywc-agentic" /> |
+| <SkillLink name="ywc-agentic" /> | 목표 문장 하나로 계획부터 구현·평가까지 맡길 때 | 계획, `tasks/agentic/<slug>/`, 그 안의 `agentic-log.md` | 단계마다 확인하려면 <SkillLink name="ywc-plan" /> 부터 하나씩 |
+| <SkillLink name="ywc-issue-intake" /> | ready-for-agent 로 분류한 GitHub issue 를 agent 에게 맡길 때 | draft PR, issue 의 PR 연결 comment | issue 없이 목표 문장뿐이면 <SkillLink name="ywc-agentic" /> |
 | <SkillLink name="ywc-code-gen" /> | task 디렉터리 없이 spec 에서 바로 여러 층의 code 를 만들 때 | backend·frontend·test code | task 로 나눠 두었으면 executor |
 | <SkillLink name="ywc-team-assemble" /> | task 그래프 없이 역할별 agent 팀에 나눠 맡기고 싶다고 분명히 요청할 때 | 역할별 결과를 모은 보고 | `tasks/` 가 있으면 <SkillLink name="ywc-parallel-executor" /> |
 
@@ -89,6 +89,7 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 | <SkillLink name="ywc-gen-testcase" /> | 개발자·QA 가 손으로 확인할 테스트시트가 필요할 때 | `docs/test-case/` | 자동 E2E 면 <SkillLink name="ywc-e2e-test-strategy" /> |
 | <SkillLink name="ywc-e2e-test-strategy" /> | Playwright 로 핵심 흐름의 자동 E2E test 를 갖출 때 | `playwright.config.ts`, `e2e/`, CI workflow | 수동 확인이면 <SkillLink name="ywc-gen-testcase" /> |
 | <SkillLink name="ywc-verification-map" /> | 주 사용자 화면을 어떻게 확인할지 project 에 계약으로 남길 때 | project 안의 검증 계약 file | 지금 작업의 완료 확인은 <SkillLink name="ywc-verify-done" /> |
+| <SkillLink name="ywc-release-fuzz" /> (Claude Code 전용) | release 나 local build 를 fuzz 해서 숨은 결함을 찾을 때 | fuzz 결과 보고 (선택해서 issue 등록) | 검증 방법을 계약으로 남기려면 <SkillLink name="ywc-verification-map" /> |
 
 **고르는 기준**: 자동 unit·integration test 는 tdd-ritual, 자동 E2E 는 e2e-test-strategy, 사람이 볼 체크리스트는 gen-testcase, 확인 방법 자체를 남길 때는 verification-map 입니다.
 
@@ -160,8 +161,8 @@ skill 을 어떤 순서로 이어 쓰는지는 [상황별 흐름](/develop-with-
 
 | skill | 이럴 때 | 결과물 | 대신 쓸 것 |
 |---|---|---|---|
-| <SkillLink name="ywc-issue-triage" /> (Claude Code 전용) | 쌓인 issue·PR 을 분류하고 상태 label 을 정리할 때 | issue·PR 의 label 과 comment | 분류된 issue 하나를 구현하려면 <SkillLink name="ywc-issue-intake" /> |
-| <SkillLink name="ywc-issue-intake" /> (Claude Code 전용) | `ready-for-agent` 로 분류된 issue 하나를 구현까지 맡길 때 | draft PR 과 issue 의 PR 연결 comment | 분류가 먼저면 <SkillLink name="ywc-issue-triage" /> |
+| <SkillLink name="ywc-issue-triage" /> | 쌓인 issue·PR 을 분류하고 상태 label 을 정리할 때 | issue·PR 의 label 과 comment | 분류된 issue 하나를 구현하려면 <SkillLink name="ywc-issue-intake" /> |
+| <SkillLink name="ywc-issue-intake" /> | `ready-for-agent` 로 분류된 issue 하나를 구현까지 맡길 때 | draft PR 과 issue 의 PR 연결 comment | 분류가 먼저면 <SkillLink name="ywc-issue-triage" /> |
 | <SkillLink name="ywc-release-pr-list" /> | release PR 설명에 병합된 PR 목록을 작성자별로 넣을 때 | release PR 설명의 PR 목록 | 사용자용 문서는 <SkillLink name="ywc-changelog-release-notes" /> |
 | <SkillLink name="ywc-changelog-release-notes" /> | release 나 sprint 가 끝나 CHANGELOG·release note 를 쓸 때 | `CHANGELOG.md` 항목, release note | PR 표만이면 <SkillLink name="ywc-release-pr-list" /> |
 | <SkillLink name="ywc-merge-dependabot" /> | 쌓인 Dependabot PR 을 한꺼번에 병합할 때 | 병합된 PR 과 처리 보고 (major 올림은 보고만) | 일반 PR 병합은 <SkillLink name="ywc-finish-branch" /> |

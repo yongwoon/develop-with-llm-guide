@@ -2,28 +2,27 @@
 title: ywc-auth-implement
 description: email·password 로그인, OAuth, MFA, 단순 역할 구분 같은 인증 기능을 정책 결정부터 구현까지 진행합니다. "인증 구현해줘", "로그인 기능 만들어줘" 요청에 씁니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: implement
 tools: [claude-code, codex]
 summary: 인증 정책을 정하고 그에 맞춰 인증 기능을 구현합니다.
 outputs: [인증 정책 요약, 추천 library, 인증 code, 보안 검토 결과]
-argsNote: Codex 에서는 option 없이 만들 인증 방식을 문장으로 적습니다.
 options:
   - name: --target-dir
     format: "<path>"
     default: 현재 project root
     when: 인증을 넣을 project 가 다른 디렉터리에 있을 때 씁니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: --lang
     format: "<code>"
     default: 문서 언어 설정값
     when: 정책 질문과 화면 문구의 언어를 정합니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: "<request>"
     format: 자유 문장
     when: 추가할 로그인 방식 같은 인증 요구를 문장으로 적습니다.
-    tools: [codex]
+    tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';
@@ -37,7 +36,7 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 
 ### email 로그인과 Google 로그인 추가
 
-Claude Code 는 option 없이 시작하고, 이어지는 질문에서 로그인 방식을 고릅니다. Codex 는 원하는 방식을 문장으로 줍니다.
+원하는 방식을 문장으로 함께 주면 그만큼 질문이 줄어듭니다. 문장 없이 시작하면 이어지는 질문에서 로그인 방식을 고릅니다.
 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
@@ -66,12 +65,12 @@ $ywc-auth-implement email·password 로그인과 Google OAuth 를 추가한다
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-auth-implement apps/api 에 email·password 로그인을 추가한다
+$ywc-auth-implement --target-dir apps/api
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 지정한 app 기준으로 인증 정책을 묻고 구현 계획을 세웁니다. Claude Code 는 `--target-dir` 로, Codex 는 요청 문장으로 대상을 정합니다.
+**결과물**: 지정한 app 기준으로 인증 정책을 묻고 구현 계획을 세웁니다. 대상 app 은 `--target-dir` 로 정합니다.
 
 ## Options
 

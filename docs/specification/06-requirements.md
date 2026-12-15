@@ -160,12 +160,12 @@ Pagefind 의 한국어 품질을 실측한 근거가 없으므로 (`docs/researc
 
 | 항목 | 목표 |
 |---|---|
-| skill page 수 | 63 (SC001) |
+| skill page 수 | 66 (SC001) |
 | skill page 사용 case | page 당 1개 이상. 각 case 에 상황, option 을 포함한 호출, 결과물이 모두 있어야 함 |
-| skill option 수록 | 63 page 모두 `options` 를 가짐 (빈 목록 포함). 완전성 기준은 R-FRESH |
-| Skill 색인 | 63행. skill page frontmatter 에서 자동 생성 |
+| skill option 수록 | 66 page 모두 `options` 를 가짐 (빈 목록 포함). 완전성 기준은 R-FRESH |
+| Skill 색인 | 66행. skill page frontmatter 에서 자동 생성 |
 | flow page 수 | 16 |
-| agent page | 3 page, agent 표 합계 17행 |
+| agent page | 3 page, agent 표 합계 15행 |
 | 내부 logic 비포함 (CN004) | 단계 절차, 판정 규칙, dispatch 방식 서술 0건. review checklist 항목으로 확인 |
 | 사이트 문체 | 아래 "사이트 문체" 규칙 위반 0건. review checklist 항목으로 확인 |
 | 원문 복사 | 0건. 사실 메모를 먼저 쓰고 그 메모로 본문을 쓴다. 최종 확인은 사람의 review (OQ-06 결정) |

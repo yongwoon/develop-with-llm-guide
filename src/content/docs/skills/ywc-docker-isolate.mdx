@@ -2,8 +2,8 @@
 title: ywc-docker-isolate
 description: 여러 git worktree 의 Docker stack 이 host port 를 두고 충돌할 때 port 를 나눕니다. "port is already allocated", "docker port 격리" 상황에 stack 준비, 정리, 남은 stack 점검을 합니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: implement
 tools: [claude-code, codex]
 summary: worktree 마다 Docker port 를 나눠 stack 충돌을 막고 정리합니다.
@@ -13,30 +13,20 @@ options:
   - name: "<mode>"
     format: "setup|teardown|audit"
     when: 할 일을 고릅니다. setup 은 port 준비, teardown 은 stack 정리, audit 는 남은 stack 점검입니다.
-    tools: [claude-code]
+    tools: [claude-code, codex]
   - name: --mode
     format: "setup|teardown|audit"
-    when: 할 일을 고릅니다. setup 은 port 준비, teardown 은 stack 정리, audit 는 남은 stack 점검입니다.
-    tools: [codex]
-  - name: --task-name
-    format: "<task>"
-    when: setup 에서 task 이름을 줍니다. 이 이름으로 compose project 이름을 만듭니다.
-    tools: [claude-code]
-    note: setup 에 필요합니다. teardown 은 이것이나 --project-name 이 필요합니다.
+    when: 위치 인자 대신 option 으로 할 일을 고릅니다. 뜻은 <mode> 와 같습니다.
+    tools: [claude-code, codex]
   - name: --isolation-key / --task-name
     format: "<key>"
     when: setup·teardown 에서 격리 단위를 정하는 이름을 줍니다. 이 이름으로 compose project 이름과 port 묶음을 정합니다.
-    tools: [codex]
-    note: setup, teardown 에 필요합니다. --task-name 은 예전 이름이고 같은 뜻으로 받습니다.
-  - name: --worktree-path
-    format: "<dir>"
-    when: 대상 worktree 디렉터리를 줍니다.
-    tools: [claude-code]
-    note: setup, teardown 에 필요합니다.
+    tools: [claude-code, codex]
+    note: setup 에 필요합니다. teardown 은 이것이나 --project-name 이 필요합니다. --task-name 은 예전 이름이고 같은 뜻으로 받습니다.
   - name: --execution-root / --worktree-path
     format: "<dir>"
     when: setup·teardown 에서 .env 와 port 기록을 둘 디렉터리를 줍니다.
-    tools: [codex]
+    tools: [claude-code, codex]
     note: setup, teardown 에 필요합니다. --worktree-path 는 예전 이름이고 같은 뜻으로 받습니다.
   - name: --compose-file
     format: "<file>"
@@ -46,35 +36,34 @@ options:
   - name: --port-vars
     format: "VAR1,VAR2"
     default: 자동 탐지
-    when: setup 에서 격리할 port 변수(*_PORT)를 직접 정합니다.
-    tools: [claude-code]
-  - name: --port-vars
-    format: "VAR 또는 VAR=PORT 목록"
-    default: 자동 탐지
-    when: setup 에서 격리할 port 변수를 쉼표로 정합니다.
-    tools: [codex]
+    when: setup 에서 격리할 port 변수(*_PORT)를 쉼표로 정합니다. VAR=PORT 형태로 줘도 이름만 씁니다.
+    tools: [claude-code, codex]
   - name: --project-name
     format: "<proj>"
-    when: teardown 에서 task 이름 대신 compose project 이름으로 대상을 정합니다.
+    when: teardown 에서 격리 이름 대신 compose project 이름으로 대상을 정합니다.
     tools: [claude-code, codex]
   - name: --keep-volumes
     format: flag
     default: volume 도 지움
     when: teardown 에서 volume 과 data 를 남깁니다.
     tools: [claude-code, codex]
-  - name: --expect
-    format: "<task1,task2,...>"
+  - name: --keep-images
+    format: flag
+    default: build 로 만든 image 도 지움
+    when: teardown 에서 compose 의 build 설정으로 만든 image 를 남깁니다.
+    tools: [claude-code, codex]
+  - name: --expect-keys
+    format: "<key1,key2,...>"
     default: 비어 있으면 점검하지 않음
-    when: audit 에서 정리됐어야 할 task 를 나열합니다.
-    tools: [claude-code]
-  - name: --expect-keys / --expect
-    format: "<keys>"
     when: audit 에서 남아 있으면 안 되는 격리 이름을 쉼표로 나열합니다.
-    tools: [codex]
-    note: --expect 는 예전 이름입니다. 같은 뜻으로 받습니다.
+    tools: [claude-code, codex]
   - name: --prune
     format: flag
     when: audit 에서 찾은 남은 stack 을 보고만 하지 않고 정리합니다.
+    tools: [claude-code, codex]
+  - name: --check-images
+    format: flag
+    when: audit 에서 이 project 의 compose label 이 붙은 image 도 보고합니다. --prune 과 함께 주면 그 image 도 지웁니다.
     tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -94,12 +83,12 @@ import VerifiedStamp from '../../../components/VerifiedStamp.astro';
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-docker-isolate setup --task-name 000004-020-ui-flow-pages-18-25 --worktree-path .worktrees/000004-020-ui-flow-pages-18-25
+/ywc-docker-isolate setup --isolation-key 000004-020-ui-flow-pages-18-25 --execution-root .worktrees/000004-020-ui-flow-pages-18-25
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-docker-isolate --mode setup --isolation-key 000004-020-ui-flow-pages-18-25 --execution-root .worktrees/000004-020-ui-flow-pages-18-25
+$ywc-docker-isolate setup --isolation-key 000004-020-ui-flow-pages-18-25 --execution-root .worktrees/000004-020-ui-flow-pages-18-25
 ```
 </TabItem>
 </Tabs>
@@ -111,17 +100,17 @@ $ywc-docker-isolate --mode setup --isolation-key 000004-020-ui-flow-pages-18-25 
 <Tabs syncKey="tool">
 <TabItem label="Claude Code">
 ```text
-/ywc-docker-isolate audit --expect 000004-010-ui-flow-pages-10-17,000004-020-ui-flow-pages-18-25 --prune
+/ywc-docker-isolate audit --expect-keys 000004-010-ui-flow-pages-10-17,000004-020-ui-flow-pages-18-25 --prune
 ```
 </TabItem>
 <TabItem label="Codex">
 ```text
-$ywc-docker-isolate --mode audit --expect-keys 000004-010-ui-flow-pages-10-17,000004-020-ui-flow-pages-18-25 --prune
+$ywc-docker-isolate audit --expect-keys 000004-010-ui-flow-pages-10-17,000004-020-ui-flow-pages-18-25 --prune
 ```
 </TabItem>
 </Tabs>
 
-**결과물**: 해당 task 의 stack 이 남아 있으면 보고하고 정리합니다.
+**결과물**: 해당 task 의 stack 이 남아 있으면 보고하고 정리합니다. 남은 image 까지 보려면 `--check-images` 를 더합니다.
 
 ## Options
 

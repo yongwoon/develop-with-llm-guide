@@ -2,8 +2,8 @@
 title: 자주 쓰는 명령
 description: 자주 쓰는 skill 호출을 상황별로 한 page 에 모았습니다. Claude Code 와 Codex 의 명령을 나란히 보여 주고, 자세한 흐름 page 로 연결합니다.
 kind: guide
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 sidebar:
   order: 1
   label: 자주 쓰는 명령
@@ -30,11 +30,12 @@ skill 이름을 누르면 skill page 의 option 표로 갈 수 있습니다. 한
 
 | 하고 싶은 일 | Claude Code | Codex | 흐름 |
 |---|---|---|---|
-| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge` | `$ywc-task-executor <start>..<end> --delivery local-merge` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
+| task 범위를 실행하고 직접 병합 (<SkillLink name="ywc-task-executor" />) | `/ywc-task-executor <start>..<end> --local-merge` | `$ywc-task-executor <start>..<end> --local-merge` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
 | task 를 병렬로 실행해 PR 하나로 (<SkillLink name="ywc-parallel-executor" />) | `/ywc-parallel-executor <start>..<end> --aggregate-pr` | `$ywc-parallel-executor <start>..<end> --aggregate-pr` | [로컬 환경과 병렬 작업](/develop-with-llm-guide/flows/local-parallel/) |
 | task 없이 spec 에서 바로 구현 (<SkillLink name="ywc-code-gen" />) | `/ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | `$ywc-code-gen --spec docs/ywc-plans/<plan-file>.md --tdd` | [중·대형 기능](/develop-with-llm-guide/flows/large-feature/) |
 | 목표 하나만 주고 PR 까지 (<SkillLink name="ywc-agentic" />) | `/ywc-agentic <목표> --mode llm --finish pr` | `$ywc-agentic <목표> --mode llm --finish pr` | [목표 하나로 자율 실행](/develop-with-llm-guide/flows/autonomous-goal/) |
-| 분류해 둔 issue 를 draft PR 까지 (<SkillLink name="ywc-issue-intake" />) | `/ywc-issue-intake --issue <issue#>` | Claude Code 전용 | [릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/) |
+| 분류해 둔 issue 를 draft PR 까지 (<SkillLink name="ywc-issue-intake" />) | `/ywc-issue-intake --issue <issue#>` | `$ywc-issue-intake --issue <issue#>` | [릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/) |
+| release 를 fuzz 해서 결함 찾기 (<SkillLink name="ywc-release-fuzz" />) | `/ywc-release-fuzz --ref <tag>` | Claude Code 전용 | [릴리스와 저장소 운영](/develop-with-llm-guide/flows/release-repo-ops/) |
 | 실패하는 test 부터 써서 고치기 (<SkillLink name="ywc-tdd-ritual" />) | `/ywc-tdd-ritual <증상>` | `$ywc-tdd-ritual <증상>` | [테스트와 완료 검증](/develop-with-llm-guide/flows/testing-verification/) |
 
 ## 리뷰·PR

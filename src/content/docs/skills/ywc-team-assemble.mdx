@@ -2,18 +2,17 @@
 title: ywc-team-assemble
 description: 복잡한 작업을 전문 역할별 agent 팀에 나눠 맡깁니다. "팀 구성", "subagent 에 위임", "swarm" 처럼 사용자가 팀이나 병렬 위임을 분명히 요청할 때만 씁니다.
 kind: skill
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 category: implement
 tools: [claude-code, codex]
 summary: 사용자가 요청할 때 작업을 전문 역할별 agent 팀에 나눠 맡깁니다.
 outputs: [역할별 결과를 모은 보고]
-argsNote: Claude Code 에서는 option 없이 팀에 맡길 일을 문장으로 적습니다. 팀이나 병렬 위임을 원한다는 말이 들어가야 합니다.
 options:
   - name: "<task>"
     format: 자유 문장
     when: 팀에 나눠 맡길 작업을 적습니다. subagent 나 병렬 실행을 허락한다는 말이 들어가야 합니다.
-    tools: [codex]
+    tools: [claude-code, codex]
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import SkillCard from '../../../components/SkillCard.astro';

@@ -2,8 +2,8 @@
 title: 설정
 description: ywc skill 이 매번 묻는 언어, task 크기, base branch 같은 기본값을 어디에 어떻게 저장하는지 정리합니다. 적용 우선순위와 외부 URL 정책, Codex 의 차이도 다룹니다.
 kind: guide
-verifiedAt: "2026-12-01"
-sourceVersion: { claude-code: 1.0.1, codex: 0.16.164-candidate.90 }
+verifiedAt: "2026-12-15"
+sourceVersion: { claude-code: 1.0.1, codex: 0.16.217-candidate.217 }
 sidebar:
   order: 5
   label: 설정
@@ -29,27 +29,23 @@ git 저장소 밖에서 project 범위로 저장하면 현재 디렉터리에 fi
 
 | key | 값 | ywc-setup option | 쓰는 skill |
 |---|---|---|---|
-| `lang` | `ko`, `ja`, `en`, `zh`, `es` | `--lang` | 언어를 정하는 모든 skill 의 기본 언어 |
+| `lang` | `ko`, `ja`, `en` | `--lang` | 언어를 정하는 모든 skill 의 기본 언어 |
 | `lang.doc` | 같은 코드 | `--lang-doc` | 문서를 만드는 skill: <SkillLink name="ywc-spec-writer" />, <SkillLink name="ywc-project-docs" />, <SkillLink name="ywc-spec-ready" />, <SkillLink name="ywc-auth-implement" />, <SkillLink name="ywc-incident-postmortem" />, <SkillLink name="ywc-gen-testcase" /> |
 | `lang.task` | 같은 코드 | `--lang-task` | <SkillLink name="ywc-task-generator" /> 의 task 문서 |
 | `lang.pr` | 같은 코드 | `--lang-pr` | <SkillLink name="ywc-create-pr" /> 의 PR 제목과 설명 |
 | `initials` | 소문자·숫자 2~4자 | `--initials` | <SkillLink name="ywc-task-generator" /> 가 task 번호에 붙이는 이니셜. Codex 에서는 사용자 설정 file 의 값만 읽고, 저장소 설정 file 의 값은 쓰지 않습니다. |
 | `granularity` | `human`, `llm` | `--granularity` | <SkillLink name="ywc-task-generator" /> 의 기본 task 크기 (`--mode` 의 기본값) |
-| `baseBranch` | branch 이름 | `--base-branch` | PR 과 병합의 대상 branch. <SkillLink name="ywc-create-pr" />, <SkillLink name="ywc-finish-branch" />, <SkillLink name="ywc-agentic" />, Codex 의 executor 가 씁니다. Claude Code 의 executor 는 이 값을 쓰지 않고, `--base-branch` 가 없으면 각 skill page 의 기본값(예: develop → main → master 순, 또는 현재 branch)을 따릅니다 |
+| `baseBranch` | branch 이름 | `--base-branch` | PR 과 병합의 대상 branch. <SkillLink name="ywc-create-pr" />, <SkillLink name="ywc-finish-branch" />, <SkillLink name="ywc-agentic" /> 가 씁니다. 두 도구의 executor 는 이 값을 쓰지 않고, `--base-branch` 가 없으면 각 skill page 의 기본값(예: develop → main → master 순, 또는 현재 branch)을 따릅니다 |
 
 ### 언어 코드와 별칭
 
-입력할 때는 별칭도 받지만 file 에는 아래 다섯 코드만 저장됩니다. 직접 file 을 고칠 때도 이 코드로 적습니다.
+입력할 때는 별칭도 받지만 file 에는 아래 세 코드만 저장됩니다. 직접 file 을 고칠 때도 이 코드로 적습니다.
 
 | 코드 | 언어 | 받는 별칭 |
 |---|---|---|
 | `ko` | 한국어 | `kr`, `korean`, `한국어` |
 | `ja` | 일본어 | `jp`, `japanese`, `日本語` |
 | `en` | 영어 | `english`, `eng` |
-| `zh` | 중국어 | `chinese`, `中文`, `zh-cn`, `zh-tw` |
-| `es` | 스페인어 | `spanish`, `español`, `espanol` |
-
-`zh-cn` 과 `zh-tw` 는 모두 `zh` 로 저장됩니다. 번체·간체 구분이 필요하면 실행할 때 따로 요청합니다.
 
 ## 어떤 값이 적용되는지
 
@@ -100,7 +96,7 @@ $ywc-setup --scope project --lang ko --lang-pr ja
 | 상황 | 방법 |
 |---|---|
 | 처음 설정하거나 값을 바꿀 때 | <SkillLink name="ywc-setup" />. 값을 검사하고, 별칭을 코드로 바꾸고, file 의 다른 key 는 그대로 둡니다. 저장한 경로와 JSON 을 보여 줍니다. |
-| 무엇을 설정할지 고르고 싶을 때 | Claude Code 에서는 `--scope` 만 주고 실행합니다. 설정할 항목을 고르게 한 뒤 고른 것만 묻습니다. `--scope` 도 없으면 저장 범위부터 묻습니다. Codex 에서는 `--scope` 외에 저장할 값을 하나 이상 함께 줍니다. |
+| 무엇을 설정할지 고르고 싶을 때 | `--scope` 만 주고 실행합니다. 설정할 항목을 고르게 한 뒤 고른 것만 묻습니다. `--scope` 도 없으면 저장 범위부터 묻습니다. |
 | key 를 지우거나 여러 값을 한 번에 정리할 때 | file 을 직접 고칩니다. 위 표의 key 이름과 코드를 그대로 씁니다. |
 | ywc-setup 이 다루지 않는 key (아래 Codex 의 `subagentModelPolicy`) | file 을 직접 고칩니다. |
 | 이번 한 번만 다른 값을 쓸 때 | 설정을 바꾸지 않고 각 skill 의 option 을 씁니다. |
@@ -120,7 +116,7 @@ $ywc-setup --scope project --lang ko --lang-pr ja
 | 저장 file | `.claude/settings.local.json` | `.codex/settings.local.json` |
 | 정책 key | `taskExecutor` 아래 `externalSpecUrls` | `ywDevSequentialExecutor` 아래 `externalSpecUrls` |
 | 허용 목록 key | 같은 곳의 `externalSpecUrlAllowlist` | 같은 곳의 `externalSpecUrlAllowlist` |
-| `--non-interactive` 로 실행했는데 정한 값이 없을 때 | 묻지 않고 이번 실행만 `deny` 로 처리합니다. 저장하지 않습니다. | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. |
+| `--non-interactive` 로 실행했는데 정한 값이 없을 때 | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. | 실행하지 않고 멈춥니다. 먼저 대화형으로 실행해 정합니다. |
 
 Claude Code 의 예입니다. file 의 다른 key 는 그대로 둡니다.
 
